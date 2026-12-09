@@ -192,3 +192,15 @@ img,video{display:block;max-width:100%}
 .msg-name{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#9A988F}
 .msg-num{font:700 20px/1.1 var(--display);letter-spacing:-.01em}
 @media (max-width:600px){.messengers{flex-direction:column;width:100%}.msg{width:100%}}
+/* МАМА */
+.mama{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:clamp(24px,4vw,64px);align-items:center;background:#F3F2EE;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,40px)}
+.mama-photo{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--paper-2)}
+.mama-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.mama-text{display:grid;gap:14px;justify-items:start}
+.mama-text h2{font:800 clamp(34px,4.6vw,64px)/.95 var(--display);letter-spacing:-.04em}
+.mama-text p:not(.tc){color:var(--ink-2);max-width:34em}
+.mama-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--blue);transform:translateY(-2px)}
+@media (min-width:1200px){.works{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:760px){.mama{grid-template-columns:1fr}.mama-photo{aspect-ratio:1/1}}

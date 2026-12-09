@@ -179,3 +179,16 @@ img,video{display:block;max-width:100%}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
 @media (prefers-reduced-motion:reduce){.js .hero .reveal{animation:none}}
 @media (min-width:1200px){.works{grid-template-columns:repeat(6,1fr)}.work-title{font-size:19px}.work-what{font-size:14px}}
+.tiers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.tiers li{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(255,255,255,.16);border-radius:16px}
+.tiers b{font:700 20px/1.1 var(--display);letter-spacing:-.02em}
+.tiers span{color:#B9B7B0;font-size:15px}
+.tiers em{font:700 24px/1.1 var(--display);font-style:normal;margin-top:auto;padding-top:8px;color:#fff}
+.svc-wide .price-sub{color:#B9B7B0}
+@media (max-width:900px){.tiers{grid-template-columns:1fr}}
+.messengers{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.msg{display:flex;flex-direction:column;gap:6px;padding:16px 22px;border:1px solid rgba(255,255,255,.2);border-radius:18px;transition:background .2s,border-color .2s}
+.msg:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4)}
+.msg-name{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#9A988F}
+.msg-num{font:700 20px/1.1 var(--display);letter-spacing:-.01em}
+@media (max-width:600px){.messengers{flex-direction:column;width:100%}.msg{width:100%}}

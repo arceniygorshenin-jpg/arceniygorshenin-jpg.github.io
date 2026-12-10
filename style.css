@@ -251,3 +251,31 @@ img,video{display:block;max-width:100%}
 }
 @media (min-width:1200px){.works{grid-template-columns:repeat(6,1fr)}}
 .cine{max-width:min(100%,calc(80svh * 16 / 9));margin:0 auto}
+/* SEMECHKA — знак */
+.wm{position:relative;display:inline-flex;align-items:baseline;font:800 19px/1 var(--display);letter-spacing:-.035em;transform:skewX(-9deg);color:var(--ink)}
+.wm-seed{width:.62em;height:.62em;margin-left:.06em;transform:skewX(9deg) translateY(.04em);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover .wm-seed{transform:skewX(9deg) translateY(.04em) rotate(-25deg) scale(1.2)}
+.logo{gap:12px}
+.logo-sub{margin-left:0}
+
+.hero-reel{isolation:isolate}
+.sticker{position:absolute;z-index:3;top:-14px;left:calc(50% - min(170px,39vw) - 34px);display:flex;align-items:center;gap:10px;padding:11px 16px 11px 12px;
+  background:var(--ink);color:var(--paper);border-radius:16px;transform:rotate(-7deg);box-shadow:0 18px 30px -14px rgba(0,0,0,.55);
+  font:500 12px/1.15 var(--mono);animation:bob 5s ease-in-out infinite}
+.sticker svg{width:30px;height:30px;flex:none}
+.sticker b{font:800 17px/1 var(--display);letter-spacing:-.02em;color:#FF5A34;display:inline-block;transform:skewX(-9deg);margin-top:3px}
+@keyframes bob{50%{transform:rotate(-4deg) translateY(-6px)}}
+
+.brand{max-width:1400px;margin:clamp(60px,9vw,120px) auto 0;padding:0 var(--pad);overflow:hidden}
+.brand-wm{display:flex;align-items:baseline;font:800 clamp(44px,14.2vw,250px)/.82 var(--display);letter-spacing:-.055em;transform:skewX(-9deg);color:var(--ink);
+  white-space:nowrap;margin-left:-.02em}
+.brand-seed{width:.6em;height:.6em;flex:none;margin-left:-.05em;transform:skewX(9deg) translateY(.03em);animation:seedspin 7s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes seedspin{0%,70%{transform:skewX(9deg) translateY(.03em) rotate(0)}85%{transform:skewX(9deg) translateY(-.08em) rotate(-30deg)}100%{transform:skewX(9deg) translateY(.03em) rotate(0)}}
+.brand-line{margin-top:clamp(18px,2.5vw,30px);font:500 clamp(15px,1.4vw,18px)/1.4 var(--body);color:var(--ink-2)}
+.brand-line a{color:var(--blue);font-weight:600;border-bottom:1.5px solid currentColor}
+@media (max-width:600px){
+  .sticker{left:2px;top:-18px;padding:9px 13px 9px 10px}
+  .sticker svg{width:24px;height:24px}
+  .sticker b{font-size:15px}
+  .logo-sub{display:none}
+}

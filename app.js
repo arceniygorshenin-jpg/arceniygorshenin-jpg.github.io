@@ -54,6 +54,29 @@ function closeVideo() {
   modal.hidden = true;
   document.body.style.overflow = '';
 }
-document.querySelectorAll('.work').forEach((w) => w.addEventListener('click', () => openVideo(w.dataset.video, w.dataset.title)));
+document.querySelectorAll('.work, .review-video').forEach((w) => w.addEventListener('click', () => openVideo(w.dataset.video, w.dataset.title)));
 modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('.modal-close')) closeVideo(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeVideo(); });
+
+// Шоурил 2026 (16:9): по нажатию играет прямо на странице со звуком
+const cine = document.querySelector('.cine');
+if (cine) {
+  const cv = cine.querySelector('video');
+  cine.querySelector('.cine-play').addEventListener('click', () => {
+    reel.muted = true; phone.classList.remove('unmuted');
+    cine.classList.add('playing');
+    cv.controls = true;
+    cv.play().catch(() => {});
+  });
+  // ушли с экрана — пауза
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && !cv.paused) cv.pause(); }, { threshold: 0.2 }).observe(cine);
+}
+
+// Кнопка «Написать» внизу экрана на телефоне: после первого экрана, прячется у контактов
+const sticky = document.querySelector('.sticky-cta');
+const heroEl = document.querySelector('.hero');
+const contactEl = document.querySelector('.contact');
+let heroOut = false, contactIn = false;
+const upd = () => sticky.classList.toggle('show', heroOut && !contactIn);
+new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; upd(); }).observe(heroEl);
+new IntersectionObserver(([e]) => { contactIn = e.isIntersecting; upd(); }).observe(contactEl);

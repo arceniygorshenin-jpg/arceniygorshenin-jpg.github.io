@@ -38,7 +38,7 @@ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimat
 onScroll();
 
 // Первый экран: таймкод, звук, плавающие подписи (параллакс за мышью)
-const hv = $('.hero-visual'), hvid = $('.seedframe video'), tc = $('.live-tc');
+const hv = $('.hero-visual'), hvid = $('.phone video'), tc = $('.live-tc');
 setInterval(() => {
   if (!hvid.duration) return;
   const t = Math.floor(hvid.currentTime);
@@ -50,16 +50,27 @@ $('.sound').addEventListener('click', () => {
   hv.classList.toggle('unmuted', !hvid.muted);
   $('.sound span').textContent = hvid.muted ? 'со звуком' : 'без звука';
 });
-if (mouse && !calm) {
-  const chips = $$('.chip');
-  let tx = 0, ty = 0, cx = 0, cy = 0;
-  addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
-  (function loop() {
-    cx += (tx - cx) * .06; cy += (ty - cy) * .06;
-    chips.forEach((c, i) => { const k = (i % 2 ? -1 : 1) * (10 + i * 5); c.style.transform = `translate(${cx * k}px,${cy * k}px)`; });
-    $(".seedframe").style.transform = `perspective(1200px) rotate(6deg) rotateY(${cx * 8}deg) rotateX(${-cy * 8}deg)`;
-    requestAnimationFrame(loop);
-  })();
+// Плашки на лесках: маятники, раскачиваются от прокрутки и мыши
+const tags = $$('.tag').map((el, i) => ({ el, a: 0, w: 0, k: 0.012 + i * 0.002, ph: i * 1.7 }));
+if (tags.length && !calm) {
+  let lastY = scrollY, kick = 0;
+  addEventListener('scroll', () => { kick += (scrollY - lastY); lastY = scrollY; }, { passive: true });
+  tags.forEach(t => t.el.addEventListener('pointerenter', e => { t.w += (e.movementX || 1) > 0 ? 1.6 : -1.6; }));
+  let prev = performance.now();
+  (function swing(now) {
+    const dt = Math.min(2, (now - prev) / 16.7); prev = now;
+    const push = Math.max(-40, Math.min(40, kick)); kick = 0;
+    tags.forEach((t, i) => {
+      t.w += (-push * (i % 2 ? .09 : .07)) * dt;
+      t.w += -t.a * t.k * 8 * dt;
+      t.w *= Math.pow(.955, dt);
+      t.a += t.w * dt * .5;
+      t.a = Math.max(-22, Math.min(22, t.a));
+      const idle = Math.sin(now / 1400 + t.ph) * .9;
+      t.el.style.transform = 'rotate(' + (t.a + idle).toFixed(2) + 'deg)';
+    });
+    requestAnimationFrame(swing);
+  })(prev);
 }
 
 // Магнитные кнопки

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;600;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=14">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -39,9 +39,6 @@
         <circle cx="20.1" cy="36.3" r="1.6" fill="#E2662F"/>
       </g>
     </symbol>
-    <clipPath id="seedClip" clipPathUnits="objectBoundingBox">
-      <path d="M.53 0C.8.12.93.42.81.68.74.83.62.93.5 1 .38.93.26.83.19.68.07.42.24.12.53 0Z"/>
-    </clipPath>
   </defs>
 </svg>
 
@@ -85,18 +82,18 @@
     </div>
 
     <div class="hero-visual reveal-up">
-      <div class="seedframe">
-        <div class="seedframe-in">
-          <video src="media/showreel.mp4" poster="media/showreel.jpg" muted loop playsinline autoplay preload="metadata"></video>
-        </div>
-        <svg class="seedframe-stripes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M52 6C60 30 59 64 50 94"/>
-        </svg>
+      <div class="tags" aria-hidden="true">
+        <span class="tag" style="--x:-22%;--y:70px"><b>Монтаж Reels</b></span>
+        <span class="tag" style="--x:104%;--y:170px"><b>Моушн</b></span>
+        <span class="tag" style="--x:-8%;--y:330px"><b>3D</b></span>
+        <span class="tag" style="--x:96%;--y:430px"><b>Субтитры</b></span>
       </div>
-      <span class="chip chip-rec"><span class="rec"></span>REC <span class="live-tc">00:00</span></span>
-      <span class="chip chip-a">Моушн</span>
-      <span class="chip chip-b">3D</span>
-      <span class="chip chip-c">Субтитры</span>
+      <div class="phone">
+        <div class="phone-scr">
+          <video src="media/showreel.mp4" poster="media/showreel.jpg" muted loop playsinline autoplay preload="metadata"></video>
+          <div class="phone-ui"><span class="ui-rec"><span class="rec"></span>REC</span><span class="live-tc">00:00</span></div>
+        </div>
+      </div>
       <button class="sound" type="button" aria-label="Включить звук">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span>со звуком</span>
@@ -291,6 +288,6 @@
   </div>
 </div>
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

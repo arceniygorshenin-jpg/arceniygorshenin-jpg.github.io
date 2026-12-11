@@ -50,27 +50,15 @@ $('.sound').addEventListener('click', () => {
   hv.classList.toggle('unmuted', !hvid.muted);
   $('.sound span').textContent = hvid.muted ? 'со звуком' : 'без звука';
 });
-// Плашки на лесках: маятники, раскачиваются от прокрутки и мыши
-const tags = $$('.tag').map((el, i) => ({ el, a: 0, w: 0, k: 0.012 + i * 0.002, ph: i * 1.7 }));
-if (tags.length && !calm) {
-  let lastY = scrollY, kick = 0;
-  addEventListener('scroll', () => { kick += (scrollY - lastY); lastY = scrollY; }, { passive: true });
-  tags.forEach(t => t.el.addEventListener('pointerenter', e => { t.w += (e.movementX || 1) > 0 ? 1.6 : -1.6; }));
-  let prev = performance.now();
-  (function swing(now) {
-    const dt = Math.min(2, (now - prev) / 16.7); prev = now;
-    const push = Math.max(-40, Math.min(40, kick)); kick = 0;
-    tags.forEach((t, i) => {
-      t.w += (-push * (i % 2 ? .09 : .07)) * dt;
-      t.w += -t.a * t.k * 8 * dt;
-      t.w *= Math.pow(.955, dt);
-      t.a += t.w * dt * .5;
-      t.a = Math.max(-22, Math.min(22, t.a));
-      const idle = Math.sin(now / 1400 + t.ph) * .9;
-      t.el.style.transform = 'rotate(' + (t.a + idle).toFixed(2) + 'deg)';
-    });
-    requestAnimationFrame(swing);
-  })(prev);
+// Плашки на нитях: спускаются по одной, потом почти неподвижны
+const hang = $('.hang');
+if (hang) {
+  const hts = $$('.htag', hang);
+  hts.forEach((t, i) => {
+    t.style.transitionDelay = (i * 0.32) + 's';
+    t.addEventListener('transitionend', () => t.classList.add('settled'), { once: true });
+  });
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { hang.classList.add('in'); o.disconnect(); } }, { threshold: .35 }).observe(hang);
 }
 
 // Магнитные кнопки
@@ -117,7 +105,3 @@ $('.cine-play').addEventListener('click', () => {
   hvid.muted = true; hv.classList.remove('unmuted');
 });
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && !cv.paused) cv.pause(); }, { threshold: .2 }).observe(cine);
-
-// Знак внизу: семечко приземляется
-const bseed = $('.brand-seed');
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { bseed.classList.add('land'); o.disconnect(); } }, { threshold: .5 }).observe($('.brand-wm'));

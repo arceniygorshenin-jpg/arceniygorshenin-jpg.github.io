@@ -57,7 +57,7 @@ if (mouse && !calm) {
   (function loop() {
     cx += (tx - cx) * .06; cy += (ty - cy) * .06;
     chips.forEach((c, i) => { const k = (i % 2 ? -1 : 1) * (10 + i * 5); c.style.transform = `translate(${cx * k}px,${cy * k}px)`; });
-    $('.seedframe').style.transform = `rotateY(${cx * 6}deg) rotateX(${-cy * 6}deg)`;
+    $(".seedframe").style.transform = `perspective(1200px) rotate(6deg) rotateY(${cx * 8}deg) rotateX(${-cy * 8}deg)`;
     requestAnimationFrame(loop);
   })();
 }

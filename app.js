@@ -92,7 +92,7 @@ function openVideo(src, title) {
   hvid.muted = true; hv.classList.remove('unmuted');
 }
 function closeVideo() { mv.pause(); mv.removeAttribute('src'); mv.load(); modal.hidden = true; }
-$$('.work, .review-video').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.video, b.dataset.title)));
+$$('.work, .review-video, .rf-sound').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.video, b.dataset.title)));
 $('.modal-close').addEventListener('click', closeVideo);
 modal.addEventListener('click', e => { if (e.target === modal) closeVideo(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeVideo(); });
@@ -105,3 +105,12 @@ $('.cine-play').addEventListener('click', () => {
   hvid.muted = true; hv.classList.remove('unmuted');
 });
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && !cv.paused) cv.pause(); }, { threshold: .2 }).observe(cine);
+
+// отзыв Дениса: отрывки фильма играют без звука, только когда видны
+const rf = $('.rf-frame video');
+if (rf) {
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!rf.src) rf.src = rf.dataset.src; if (!calm) rf.play().catch(() => {}); }
+    else if (!rf.paused) rf.pause();
+  }, { threshold: .35 }).observe(rf);
+}

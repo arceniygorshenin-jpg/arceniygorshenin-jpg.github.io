@@ -92,7 +92,7 @@ function openVideo(src, title) {
   hvid.muted = true; hv.classList.remove('unmuted');
 }
 function closeVideo() { mv.pause(); mv.removeAttribute('src'); mv.load(); modal.hidden = true; }
-$$('.work, .review-video, .rf-sound').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.video, b.dataset.title)));
+$$('.work, .review-video, .rf-sound, .rd-sound').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.video, b.dataset.title)));
 $('.modal-close').addEventListener('click', closeVideo);
 modal.addEventListener('click', e => { if (e.target === modal) closeVideo(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeVideo(); });
@@ -106,11 +106,10 @@ $('.cine-play').addEventListener('click', () => {
 });
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && !cv.paused) cv.pause(); }, { threshold: .2 }).observe(cine);
 
-// отзыв Дениса: отрывки фильма играют без звука, только когда видны
-const rf = $('.rf-frame video');
-if (rf) {
+// отзывы: ролики играют без звука, только когда видны
+$$('.rf-frame video, .rd-frame video').forEach(rv => {
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { if (!rf.src) rf.src = rf.dataset.src; if (!calm) rf.play().catch(() => {}); }
-    else if (!rf.paused) rf.pause();
-  }, { threshold: .35 }).observe(rf);
-}
+    if (e.isIntersecting) { if (!rv.src) rv.src = rv.dataset.src; if (!calm) rv.play().catch(() => {}); }
+    else if (!rv.paused) rv.pause();
+  }, { threshold: .35 }).observe(rv);
+});

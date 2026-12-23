@@ -174,88 +174,6 @@ img,video{display:block;max-width:100%}
 .cursor.on{transform:scale(1);opacity:1}
 @media (hover:none){.cursor{display:none}}
 
-/* ---------- СОБЕРИТЕ РОЛИК ---------- */
-.bd{display:grid;grid-template-columns:min(330px,34svh,30vw) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center}
-.bd-view{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--dark);container-type:inline-size;isolation:isolate;
-  box-shadow:0 40px 60px -44px rgba(60,35,15,.7)}
-.bd-pic{position:absolute;inset:0;will-change:transform}
-.bd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
-.bd-img:first-child{visibility:visible}
-/* «сырая» вуаль: блёклый цвет, снимается шторкой */
-.bd-veil{position:absolute;inset:0;backdrop-filter:saturate(.5) contrast(.8) brightness(1.08);-webkit-backdrop-filter:saturate(.5) contrast(.8) brightness(1.08);background:rgba(150,156,160,.14);
-  clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.65,0,.2,1)}
-.has-color .bd-veil{clip-path:inset(0 0 0 100%)}
-.bd-view::after{content:"";position:absolute;z-index:2;top:0;bottom:0;left:0;width:2px;background:#fff;opacity:0;pointer-events:none}
-.has-color .bd-view::after{animation:sweep 1.1s cubic-bezier(.65,0,.2,1)}
-@keyframes sweep{0%{left:0;opacity:.9}92%{opacity:.9}100%{left:100%;opacity:0}}
-.bd-subs,.bd-gr{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s}
-.has-sub .bd-subs,.has-gr .bd-gr{opacity:1}
-.bd-sub{position:absolute;left:8%;right:8%;top:76%;display:none;flex-wrap:wrap;justify-content:center;gap:0 .28em;font:800 8.6cqi/1.1 "Montserrat",var(--display);letter-spacing:-.02em;color:#fff;text-shadow:0 .08em .4em rgba(20,12,6,.6)}
-.bd-sub.on{display:flex}
-.bd-sub span{opacity:0;transform:translateY(.35em);transition:opacity .16s,transform .3s var(--ease)}
-.bd-sub span.on{opacity:1;transform:none}
-.g{position:absolute;visibility:hidden}
-.g.on{visibility:visible}
-.g-title{left:9%;top:11%;font:800 15cqi/.98 "Montserrat",var(--display);letter-spacing:-.05em;color:#FFF7EA;text-shadow:0 .05em .5em rgba(20,12,6,.35)}
-.g-title span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.08em}
-.g-title b{display:block;font-weight:inherit}
-.g-title.on b{animation:up .6s var(--ease) both}.g-title.on span+span b{animation-delay:.12s}
-@keyframes up{from{transform:translateY(110%)}}
-.g-ring{inset:0;width:100%;height:100%;fill:none;stroke:#FFD36B;stroke-width:5;stroke-linecap:round}
-.g-ring path{stroke-dasharray:1;stroke-dashoffset:1}
-.g-ring.on path{animation:pen .8s cubic-bezier(.5,0,.2,1) .15s forwards}
-@keyframes pen{to{stroke-dashoffset:0}}
-.g-tag{left:9%;top:17%;display:grid;gap:.25em;padding:.75em 1em .8em;border-radius:.8em;background:#FFF9F0;color:var(--ink);font:500 5cqi/1 var(--body);transform-origin:0 100%}
-.g-tag i{font-style:normal;color:var(--ink-2)}.g-tag b{font:800 9.5cqi/1 "Montserrat",var(--display);letter-spacing:-.04em}
-.g-tag.on,.g-end.on{animation:drop .55s var(--ease) both}
-@keyframes drop{from{opacity:0;transform:translateY(18%) scale(.9)}}
-.g-end{left:9%;right:9%;top:14%;text-align:center}
-.g-end b{display:inline-block;padding:.6em .9em .62em;border-radius:99px;background:#1F4A38;color:#FFF7EA;font:700 7.4cqi/1 "Montserrat",var(--display);letter-spacing:-.03em}
-.bd-state{position:absolute;z-index:4;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:rgba(31,25,20,.62);color:#fff;font:500 13px/1 var(--body);white-space:nowrap}
-.bd-state b{font-weight:500}
-.bd-state i{width:7px;height:7px;border-radius:50%;background:#B9AFA3;transition:background .4s}
-.bd.full .bd-state i{background:#7BD88F}
-
-.bd-desk{display:grid;gap:clamp(22px,2.6vw,34px)}
-.bd-tracks{position:relative;--name:150px}
-.bd-row{position:relative;display:grid;grid-template-columns:var(--name) minmax(0,1fr);align-items:center;width:100%;padding:7px 0;text-align:left;border-bottom:1px solid var(--line);-webkit-tap-highlight-color:transparent}
-.bd-row:first-child{border-top:1px solid var(--line)}
-.bd-name{display:flex;align-items:center;gap:12px;font:600 17px/1.1 var(--display);letter-spacing:-.02em}
-.bd-sw{position:relative;flex:none;width:38px;height:22px;border-radius:99px;background:rgba(36,29,23,.16);transition:background .35s}
-.bd-sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(36,29,23,.3);transition:transform .35s var(--ease)}
-[aria-checked="true"]>.bd-name>.bd-sw{background:var(--honey-d)}
-[aria-checked="true"]>.bd-name>.bd-sw::after{transform:translateX(16px)}
-@media (hover:hover){.bd-row:hover .bd-sw{background:rgba(36,29,23,.28)}.bd-row[aria-checked="true"]:hover .bd-sw{background:var(--honey-d)}}
-.bd-row.hint .bd-sw{animation:hint 1.8s ease-in-out 2}
-@keyframes hint{50%{box-shadow:0 0 0 6px rgba(227,160,74,.28)}}
-.bd-lane{position:relative;display:block;height:46px;border-radius:10px;background:rgba(36,29,23,.045)}
-/* кусочки падают на дорожку */
-.bd-c{position:absolute;top:3px;bottom:3px;left:var(--l);width:calc(var(--w) - 3px);border-radius:8px;overflow:hidden;display:flex;align-items:center;padding:0 10px;font:600 13px/1 var(--body);white-space:nowrap;
-  opacity:0;transform:translateY(-34px) rotate(-3deg);transition:opacity .18s,transform .22s ease-in}
-[aria-checked="true"] .bd-c{opacity:1;transform:none;transition:opacity .2s calc(var(--i) * 55ms),transform .6s var(--ease) calc(var(--i) * 55ms)}
-/* дорожка «Склейки»: целый кусок режется на семь */
-.c-cut{opacity:1;transform:none;width:calc(var(--w) + 1px);border-radius:0;padding:0;background:url(media/sb/t3.jpg) 50% 42%/auto 190%;filter:saturate(.45);transition:width .45s var(--ease),border-radius .45s,filter .5s}
-.c-cut::after{content:"";position:absolute;inset:0;background:var(--t) 50% 48%/cover;opacity:0;transition:opacity .4s}
-.c-cut:first-child{border-radius:8px 0 0 8px}.c-cut:last-child{border-radius:0 8px 8px 0;width:var(--w)}
-[aria-checked="true"] .c-cut{width:calc(var(--w) - 3px);border-radius:8px;filter:none;transition-delay:calc(var(--i) * 70ms)}
-[aria-checked="true"] .c-cut::after{opacity:1;transition-delay:calc(var(--i) * 70ms + .1s)}
-.c-color{background:linear-gradient(90deg,#8E9A93,#C9A36B 38%,#D98A45 70%,#2F6B50)}
-.c-sub{background:#FBF3DF;color:#5E4416;box-shadow:inset 0 0 0 1px rgba(185,116,42,.28)}
-.c-gr{background:#DCE7DF;color:#1F4A38;box-shadow:inset 0 0 0 1px rgba(31,74,56,.2)}
-.c-mus{background:#E9DCD0;padding:0}
-.c-mus svg{width:100%;height:100%}
-.c-mus path{stroke:#9A5B33;stroke-width:4;stroke-linecap:round;fill:none}
-.bd-head{position:absolute;z-index:3;top:-9px;bottom:-9px;left:var(--name);width:2px;margin-left:-1px;border-radius:2px;background:var(--ember);pointer-events:none;will-change:transform}
-.bd-head::before{content:"";position:absolute;left:-5px;top:-3px;width:12px;height:12px;border-radius:3px 3px 6px 6px;background:var(--ember)}
-
-.bd-out{display:grid;gap:18px;justify-items:start}
-.bd-fmt{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--bg-2)}
-.bd-fmt button{padding:11px 18px;border-radius:99px;font:600 15px/1 var(--body);color:var(--ink-2);transition:background .3s,color .3s;white-space:nowrap}
-.bd-fmt button[aria-checked="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -3px rgba(60,40,20,.3)}
-.bd-msg{padding:16px 20px;border-radius:20px 20px 20px 6px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);max-width:36em;min-height:3.2em;font-size:17px;line-height:1.45;text-wrap:pretty}
-.bd-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
-.bd-price b{display:block;font:600 clamp(28px,2.6vw,38px)/1 var(--display);letter-spacing:-.035em;white-space:nowrap}
-
 /* ---------- УСЛУГИ ---------- */
 .svc-list{border-top:1px solid var(--line)}
 .svc{position:relative;display:grid;grid-template-columns:1fr minmax(220px,300px);gap:20px 40px;align-items:start;padding:clamp(26px,3vw,40px) 0;border-bottom:1px solid var(--line);isolation:isolate}
@@ -350,18 +268,6 @@ html:not(.js) .rv-one mark{background-size:100% 82%}
   .rv-strip{height:50px;border-radius:10px}
   .rv-head{height:70px}
   .rv-crane{height:80%}
-  .bd{grid-template-columns:1fr;gap:20px}
-  .bd-view{width:min(46vw,24svh,220px);margin:0 auto;border-radius:20px}
-  .bd-state{bottom:10px;padding:7px 11px;font-size:12px}
-  .bd-tracks{--name:128px}
-  .bd-row{padding:5px 0}
-  .bd-lane{height:40px}
-  .bd-name{font-size:15px;gap:9px}
-  .bd-c{padding:0 5px;font-size:11px}
-  .bd-c.c-cut,.bd-c.c-mus{padding:0}
-  .c-sub,.c-gr{font-size:0}
-  .bd-fmt{width:100%}.bd-fmt button{flex:1;padding:12px 4px;font-size:14px}
-  .bd-msg{font-size:16px}
 }
 
 /* ---------- МАМА ---------- */

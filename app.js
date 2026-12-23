@@ -31,8 +31,7 @@ function onScroll() {
   if (sticky) {
     const heroEnd = $('.hero').getBoundingClientRect().bottom < 0;
     const atContact = $('#contact').getBoundingClientRect().top < innerHeight;
-    const r = $('#build').getBoundingClientRect(), atBuild = r.top < innerHeight * .7 && r.bottom > innerHeight * .4;   // там своя кнопка
-    sticky.classList.toggle('show', heroEnd && !atContact && !atBuild);
+    sticky.classList.toggle('show', heroEnd && !atContact);
   }
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -46,11 +45,9 @@ $('.sound').addEventListener('click', () => {
   hv.classList.toggle('unmuted', !hvid.muted);
   $('.sound span').textContent = hvid.muted ? 'со звуком' : 'без звука';
 });
-let musicStop = () => {};
 // Звук на странице всегда один: включили что-то, остальное замолчало
 function quiet(who) {
   if (who !== 'phone' && !hvid.muted) { hvid.muted = true; hv.classList.remove('unmuted'); $('.sound span').textContent = 'со звуком'; }
-  if (who !== 'build') musicStop();
 }
 
 // Ролики плывут волной за телефоном
@@ -209,85 +206,4 @@ if (rvBox) {
     seen = e.isIntersecting;
     if (seen) { if (first) { first = false; ones[k].classList.add('lit'); } play(); } else vids[k].pause();
   }, { threshold: .35 }).observe($('.rv-stage'));
-}
-
-// Соберите ролик: дорожки включаются по одной, ролик меняется на глазах
-const bd = $('.bd');
-if (bd) {
-  const D = 8, B = .5;                                   // 8 секунд, 120 ударов в минуту
-  const SH = [[0, 3, 1.02, 1.1, 0, 0], [3, 5, 1.06, 1.12, 0, 0], [5, 8, 1.04, 1.14, 1, 1], [8, 11, 1.12, 1.04, 0, 1], [11, 12, 1.42, 1.46, 0, -4], [12, 13, 1.4, 1.46, 3, 4], [13, 16, 1.03, 1.1, 0, 0]];
-  const rows = $$('.bd-row', bd), on = {}, view = $('.bd-view', bd), pic = $('.bd-pic', bd), imgs = $$('.bd-img', bd), subs = $$('.bd-sub', bd), gs = $$('.g', bd);
-  const bh = $('.bd-head', bd), lane = $('.bd-lane', bd), msg = $('.bd-msg', bd), send = $('.bd-send', bd), price = $('.bd-price b', bd), state = $('.bd-state b', bd);
-  const names = { cut: 'монтаж', color: 'цвет', sub: 'субтитры', gr: 'графика', mus: 'музыка' };
-  let fmt = 'Нужен рилс', T = 0, last = 0, seen = false, shot = -1, touched = false, ctx, buf, src, gain, t0 = 0, ct = 0;
-  subs.forEach(s => s._w = $$('span', s));
-
-  function text() {
-    const l = rows.filter(r => on[r.dataset.k]).map(r => names[r.dataset.k]);
-    const list = l.length > 1 ? l.slice(0, -1).join(', ') + ' и ' + l.at(-1) : l[0];
-    const m = `Здравствуйте, Арсений! ${fmt}${list ? ': ' + list : ''}. Сколько будет стоить и когда сможете сделать?`;
-    msg.textContent = m; send.href = 'https://t.me/semechka1106?text=' + encodeURIComponent(m);
-    state.textContent = !l.length ? 'исходник' : l.length === rows.length ? 'готовый ролик' : 'в монтаже';
-    bd.classList.toggle('full', l.length === rows.length);
-  }
-  function set(r, v) {
-    const k = r.dataset.k; on[k] = v; r.setAttribute('aria-checked', v); r.classList.remove('hint');
-    bd.classList.toggle('has-' + k, v);
-    if (k === 'cut') shot = -1;
-    if (k === 'mus') v ? musicPlay() : musicStop();
-    text(); paint();
-  }
-  rows.forEach(r => r.addEventListener('click', () => { touched = true; set(r, !on[r.dataset.k]); }));
-  const fb = $$('.bd-fmt button', bd);
-  const pick = b => { fb.forEach(x => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; }); fmt = b.dataset.f; price.textContent = b.dataset.p; text(); };
-  fb.forEach((b, i) => {
-    b.tabIndex = i ? -1 : 0;
-    b.addEventListener('click', () => pick(b));
-    b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const n = fb[(i + d + fb.length) % fb.length]; n.focus(); pick(n); } });
-  });
-
-  async function musicPlay() {
-    quiet('build');
-    try {
-      ctx ??= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
-      buf ??= await ctx.decodeAudioData(await (await fetch('media/sb/bit.mp3')).arrayBuffer());
-      if (!on.mus || !seen || src) return;
-      src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = .07; src.loopEnd = .07 + D;
-      gain = ctx.createGain(); gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(.5, ctx.currentTime + .5);
-      src.connect(gain).connect(ctx.destination); t0 = ctx.currentTime - T; src.start(0, .07 + T);
-    } catch {}
-  }
-  musicStop = () => { if (!src) return; const s = src; src = null; gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setTargetAtTime(0, ctx.currentTime, .08); s.stop(ctx.currentTime + .4); };
-
-  function paint() {
-    const b = T / B;
-    let i = on.cut ? SH.findIndex(s => b < s[1]) : 0; if (i < 0) i = SH.length - 1;
-    if (i !== shot) { shot = i; imgs.forEach((im, n) => im.style.visibility = n === i ? 'visible' : 'hidden'); }
-    const [a, z, s0, s1, x, y] = SH[i], p = on.cut ? (b - a) / (z - a) : 0;
-    const hit = on.mus && on.cut && !calm ? .018 * Math.exp(-(b % 1) * 5) : 0;
-    const sc = on.cut ? s0 + (s1 - s0) * (1 - (1 - p) ** 1.6) + hit : 1.03;
-    const dx = on.cut ? x * p : Math.sin(T * Math.PI / 4) * .5, dy = on.cut ? y * p : Math.cos(T * Math.PI / 2) * .35;   // без монтажа камера чуть дрожит в руке
-    pic.style.transform = `translate(${dx}%,${dy}%) scale(${sc})`;
-    subs.forEach(s => { const o = b >= +s.dataset.a && b < +s.dataset.b; if (o !== s._o) { s._o = o; s.classList.toggle('on', o); }
-      if (o) { const n = s._w.length, span = (s.dataset.b - s.dataset.a) * .6; s._w.forEach((w, q) => w.classList.toggle('on', b - s.dataset.a >= span * q / n)); } });
-    gs.forEach(g => { const o = b >= +g.dataset.a && b < +g.dataset.b; if (o !== g._o) { g._o = o; g.classList.toggle('on', o); } });
-    bh.style.transform = `translateX(${(T / D * lane.offsetWidth).toFixed(1)}px)`;
-  }
-  function run(t) {
-    if (!seen) return;
-    const dt = Math.min(.1, (t - last) / 1000 || 0); last = t;
-    if (src && ctx.currentTime !== ct) T = (((ct = ctx.currentTime) - t0) % D + D) % D;      // ведёт музыка
-    else { T = (T + dt) % D; if (src) t0 -= dt; }                                        // звук ещё не пошёл: ведут часы
-    paint(); requestAnimationFrame(run);
-  }
-  text(); T = calm ? 4.5 : 0; paint();
-  let first = true;
-  new IntersectionObserver(([e]) => {
-    const was = seen; seen = e.isIntersecting;
-    if (!seen) { musicStop(); return; }
-    if (on.mus) musicPlay();
-    if (!calm && !was) requestAnimationFrame(t => { last = t; run(t); });
-    if (first) { first = false; setTimeout(() => { if (!touched) { set(rows[0], true); rows[1].classList.add('hint'); } }, calm ? 0 : 1700); }  // первую дорожку включаю сам, дальше человек
-  }, { threshold: .3 }).observe(bd);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) musicStop(); else if (on.mus && seen) musicPlay(); });
 }

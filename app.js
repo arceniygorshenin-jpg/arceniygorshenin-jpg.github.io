@@ -125,7 +125,7 @@ if (fly) {
   const drop = () => { grab = false; v = Math.max(-1800, Math.min(1800, v)); };
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   cards.forEach(c => c.addEventListener('click', () => { if (moved < 8) openVideo(c.dataset.video, c.dataset.title); }));
-  addEventListener('resize', size); size(); go();
+  addEventListener('resize', size); size(); fly.classList.add('on'); go();
   loaded(() => {
     if (calm || saver) return;
     film = document.createElement('video'); film.muted = film.loop = film.playsInline = true; film.setAttribute('playsinline', ''); film.src = lite ? 'media/m/fly.mp4' : 'media/fly/all.mp4';

@@ -15,7 +15,9 @@
 <link rel="preload" href="media/fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/fonts/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/m/showreel.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="preload" href="media/m/fly.webp" as="image">
+<link rel="preload" href="app.js?v=26" as="script">
+<link rel="stylesheet" href="style.css?v=26">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -309,6 +311,7 @@
   </div>
 </div>
 
-<script src="app.js?v=25"></script>
+<script>/* сначала показать первый экран, потом включать скрипт */
+requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement("script");s.src="app.js?v=26";document.body.append(s)}))</script>
 </body>
 </html>

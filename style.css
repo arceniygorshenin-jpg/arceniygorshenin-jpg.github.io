@@ -115,6 +115,9 @@ img,video{display:block;max-width:100%}
 
 .hero-visual{grid-area:1/2/4/3;position:relative;z-index:2;justify-self:center;align-self:center;width:min(330px,40svh,72vw)}
 .js .hero-visual{animation:rise 1.2s var(--ease) both}
+.js .fly{opacity:0;transition:opacity .45s}.js .fly.on{opacity:1}
+@keyframes lineup{from{transform:translateY(105%)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}}
 @keyframes rise{from{opacity:0;transform:translateY(50px)}}
 .phone{position:relative;padding:9px;border-radius:48px;background:linear-gradient(150deg,#3d3229,#16110d 60%);transform:rotate(-2.5deg);
   box-shadow:0 0 0 1px rgba(255,240,220,.08) inset,0 50px 80px -40px rgba(70,40,15,.75),0 20px 36px -20px rgba(70,40,15,.5);transition:transform .9s var(--ease)}
@@ -362,6 +365,11 @@ html{overscroll-behavior-x:none}
   .hero-actions{margin-top:14px}
   .hero-glow{top:26%;right:-30%;width:120vw}
   .hero-visual{touch-action:pan-y}
+  /* появление без скрипта: заголовок и кнопка видны с первого кадра */
+  .js .hero .split .ln>span{transform:none;transition:none;animation:lineup .75s var(--ease) both}
+  .js .hero .split .ln:nth-child(2)>span{animation-delay:.06s}.js .hero .split .ln:nth-child(3)>span{animation-delay:.12s}
+  .js .hero .reveal-up{opacity:1;transform:none;transition:none;animation:fadeup .7s var(--ease) .1s both}
+  .js .hero-visual{animation-duration:.85s}
 }
 @supports not (height:1svh){@media (max-width:820px){.hero{--pw:clamp(168px,calc((100vh - 440px) * .56),min(64vw,300px));min-height:auto}}}
 @media (max-width:820px),(hover:none) and (pointer:coarse){

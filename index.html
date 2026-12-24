@@ -12,10 +12,10 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F5EFE6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23F5EFE6'/%3E%3Cg transform='rotate(24 20 20)'%3E%3Cpath d='M21 4C28 8.6 30.4 18.6 27 27 25.2 31.8 22.4 35 20 37 17.6 34.4 14.8 30.2 13.4 25.2 11.1 16.5 14.4 8.2 21 4Z' fill='%23241D17'/%3E%3Cpath d='M20.8 7.5C23.4 15 23.2 25 20.2 33.5' fill='none' stroke='%23F5EFE6' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='20.1' cy='35' r='1.9' fill='%23E2662F'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@500;600;800&family=Oswald:wght@500;600&family=Geologica:wght@300;400;600;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="preload" href="media/fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/fonts/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/m/showreel.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=25">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -68,20 +68,20 @@
     </div>
 
     <div class="fly" aria-hidden="true">
-      <button class="fc" type="button" tabindex="-1" data-video="media/alex.mp4" data-title="Reels для Арины Алекс"><video poster="media/fly/01.jpg" data-src="media/fly/01.mp4" muted loop playsinline preload="none"></video></button>
-      <button class="fc" type="button" tabindex="-1" data-video="media/simfoniya.mp4" data-title="«Симфония клеток»"><video poster="media/fly/02.jpg" data-src="media/fly/02.mp4" muted loop playsinline preload="none"></video></button>
-      <button class="fc" type="button" tabindex="-1" data-video="media/ufa1574-otryvki.mp4" data-title="Уфа 1574 · отрывки"><video poster="media/fly/03.jpg" data-src="media/fly/03.mp4" muted loop playsinline preload="none"></video></button>
-      <button class="fc" type="button" tabindex="-1" data-video="media/dima-buulash.mp4" data-title="Reels для Димы · итоги 2026"><video poster="media/fly/04.jpg" data-src="media/fly/04.mp4" muted loop playsinline preload="none"></video></button>
-      <button class="fc" type="button" tabindex="-1" data-video="media/showreel.mp4" data-title="Шоурил"><video poster="media/fly/05.jpg" data-src="media/fly/05.mp4" muted loop playsinline preload="none"></video></button>
-      <button class="fc" type="button" tabindex="-1" data-video="media/anna-pto.mp4" data-title="Reels из урока ПТО"><video poster="media/fly/06.jpg" data-src="media/fly/06.mp4" muted loop playsinline preload="none"></video></button>
-      <button class="fc" type="button" tabindex="-1" data-video="media/alex.mp4" data-title="Reels для Арины Алекс"><video poster="media/fly/07.jpg" data-src="media/fly/07.mp4" muted loop playsinline preload="none"></video></button>
-      <button class="fc" type="button" tabindex="-1" data-video="media/showreel.mp4" data-title="Шоурил"><video poster="media/fly/08.jpg" data-src="media/fly/08.mp4" muted loop playsinline preload="none"></video></button>
-      <button class="fc" type="button" tabindex="-1" data-video="media/dima-buulash.mp4" data-title="Reels для Димы · итоги 2026"><video poster="media/fly/09.jpg" data-src="media/fly/09.mp4" muted loop playsinline preload="none"></video></button>
-      <button class="fc" type="button" tabindex="-1" data-video="media/showreel.mp4" data-title="Шоурил"><video poster="media/fly/10.jpg" data-src="media/fly/10.mp4" muted loop playsinline preload="none"></video></button>
+      <button class="fc" type="button" tabindex="-1" data-video="media/alex.mp4" data-title="Reels для Арины Алекс"></button>
+      <button class="fc" type="button" tabindex="-1" data-video="media/simfoniya.mp4" data-title="«Симфония клеток»"></button>
+      <button class="fc" type="button" tabindex="-1" data-video="media/ufa1574-otryvki.mp4" data-title="Уфа 1574 · отрывки"></button>
+      <button class="fc" type="button" tabindex="-1" data-video="media/dima-buulash.mp4" data-title="Reels для Димы · итоги 2026"></button>
+      <button class="fc" type="button" tabindex="-1" data-video="media/showreel.mp4" data-title="Шоурил"></button>
+      <button class="fc" type="button" tabindex="-1" data-video="media/anna-pto.mp4" data-title="Reels из урока ПТО"></button>
+      <button class="fc" type="button" tabindex="-1" data-video="media/alex.mp4" data-title="Reels для Арины Алекс"></button>
+      <button class="fc" type="button" tabindex="-1" data-video="media/showreel.mp4" data-title="Шоурил"></button>
+      <button class="fc" type="button" tabindex="-1" data-video="media/dima-buulash.mp4" data-title="Reels для Димы · итоги 2026"></button>
+      <button class="fc" type="button" tabindex="-1" data-video="media/showreel.mp4" data-title="Шоурил"></button>
     </div>
 
     <div class="hero-foot reveal-up">
-      <p class="lead">Монтирую Reels и мини-фильмы, делаю анимацию, обложки и сайты. Первый ролик новому бизнесу бесплатно.</p>
+      <p class="lead">Монтирую Reels и мини-фильмы<span class="pc">, делаю анимацию, обложки и сайты</span>. Первый ролик новому бизнесу бесплатно.</p>
       <div class="hero-actions">
         <a class="btn btn-main magnet" href="https://t.me/semechka1106" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.7.5.9 1 .9.4 0 .6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.4-1.6zM8.6 13.6l10-6.3c.5-.3.9-.1.5.2l-8.5 7.7-.3 3.6-1.7-5.2z"/></svg>
@@ -94,7 +94,7 @@
     <div class="hero-visual">
       <div class="phone">
         <div class="phone-scr">
-          <video src="media/showreel.mp4" poster="media/showreel.jpg" muted loop playsinline autoplay preload="metadata"></video>
+          <video data-src="media/showreel.mp4" data-src-m="media/m/showreel.mp4" poster="media/m/showreel.webp" muted loop playsinline preload="none"></video>
         </div>
       </div>
       <button class="sound" type="button" aria-label="Включить звук">
@@ -110,7 +110,7 @@
       <p class="sec-lead reveal-up">Кинетический текст, 3D и монтаж под голос. Смотрите со звуком.</p>
     </div>
     <div class="cine reveal-scale">
-      <video data-src="media/showreel-v4.mp4" data-src-m="media/showreel-v4-m.mp4" poster="media/showreel-v4.jpg" playsinline preload="none"></video>
+      <video data-src="media/showreel-v4.mp4" data-src-m="media/m/showreel-v4.mp4" data-poster="media/showreel-v4.jpg" data-poster-m="media/m/showreel-v4.webp" data-teaser="media/m/cine-teaser.mp4" playsinline preload="none"></video>
       <button class="cine-play" type="button" aria-label="Смотреть шоурил со звуком">
         <span class="cine-btn"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
         <span class="cine-label">Смотреть со звуком · 0:44</span>
@@ -121,9 +121,9 @@
 
   <section class="hang" aria-label="Что умею">
     <div class="hang-in">
-      <span class="htag" style="--x:13%;--len:70px;--mx:27%;--ml:20px"><b>Монтаж Reels</b></span>
-      <span class="htag htag-ink" style="--x:33%;--len:190px;--mx:72%;--ml:95px"><b>Моушн-дизайн</b></span>
-      <span class="htag htag-honey" style="--x:52%;--len:40px;--mx:30%;--ml:175px"><b>3D</b></span>
+      <span class="htag" style="--x:13%;--len:70px;--mx:28%;--ml:20px"><b>Монтаж Reels</b></span>
+      <span class="htag htag-ink" style="--x:33%;--len:190px;--mx:70%;--ml:95px"><b>Моушн-дизайн</b></span>
+      <span class="htag htag-honey" style="--x:52%;--len:40px;--mx:28%;--ml:175px"><b>3D</b></span>
       <span class="htag" style="--x:63%;--len:220px;--mx:70%;--ml:250px"><b>Субтитры</b></span>
       <span class="htag htag-honey" style="--x:79%;--len:100px;--mx:28%;--ml:330px"><b>Обложки</b></span>
       <span class="htag htag-ink" style="--x:92%;--len:270px;--mx:70%;--ml:400px"><b>Сайты</b></span>
@@ -139,15 +139,15 @@
     </div>
     <div class="works">
       <button class="work reveal-up" type="button" data-video="media/showreel.mp4" data-title="Шоурил">
-        <span class="work-media"><img src="media/showreel.jpg" alt="" loading="lazy"><span class="dur">0:38</span></span>
+        <span class="work-media"><img src="media/m/showreel.webp" alt="" width="640" height="1138" loading="lazy" decoding="async"><span class="dur">0:38</span></span>
         <span class="work-meta"><span class="work-for">для себя</span><span class="work-title">Шоурил</span><span class="work-what">Монтаж, моушн, 3D и озвучка в одном ролике.</span></span>
       </button>
       <button class="work reveal-up" type="button" data-video="media/anna-pto.mp4" data-title="Reels из урока ПТО">
-        <span class="work-media"><img src="media/anna-pto.jpg" alt="" loading="lazy"><span class="dur">1:15</span></span>
+        <span class="work-media"><img src="media/m/anna-pto.webp" alt="" width="640" height="1138" loading="lazy" decoding="async"><span class="dur">1:15</span></span>
         <span class="work-meta"><span class="work-for">Анна, уроки для инженеров ПТО</span><span class="work-title">Reels из урока ПТО</span><span class="work-what">Из записи урока сделал живой ролик: эскиз стройки, озвучка, в финале штамп.</span></span>
       </button>
       <button class="work reveal-up" type="button" data-video="media/simfoniya.mp4" data-title="«Симфония клеток»">
-        <span class="work-media"><img src="media/simfoniya.jpg" alt="" loading="lazy"><span class="dur">0:29</span></span>
+        <span class="work-media"><img src="media/m/simfoniya.webp" alt="" width="640" height="1138" loading="lazy" decoding="async"><span class="dur">0:29</span></span>
         <span class="work-meta"><span class="work-for">мастер массажа лица, Уфа</span><span class="work-title">«Симфония клеток»</span><span class="work-what">Видео в карточке, шаги с галочками, буквы появляются по одной.</span></span>
       </button>
     </div>
@@ -211,13 +211,13 @@
   <section class="sec" id="reviews">
     <div class="sec-head">
       <h2 class="split"><span class="ln"><span>Что говорят клиенты</span></span></h2>
-      <p class="sec-lead reveal-up">Тяните по таймлайну: у каждого клиента свой ролик и отзыв в его стиле.</p>
+      <p class="sec-lead reveal-up"><span class="pc">Тяните по таймлайну</span><span class="mob">Листайте пальцем</span>: у каждого клиента свой ролик и отзыв в его стиле.</p>
     </div>
     <div class="rv reveal-up">
       <div class="rv-stage">
         <article class="rv-one t-dima" data-dur="51.4">
           <button class="rv-vid" type="button" data-video="media/dima-buulash.mp4" data-title="Reels для Димы · итоги 2026" aria-label="Смотреть со звуком: Reels для Димы · итоги 2026">
-            <video poster="media/dima-buulash.jpg" data-src="media/rv/dima.mp4" muted playsinline preload="none"></video>
+            <video data-poster="media/m/dima-buulash.webp" data-src="media/rv/dima.mp4" data-src-m="media/m/rv-dima.mp4" muted playsinline preload="none"></video>
             <span class="rv-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Со звуком</span>
           </button>
           <div class="rv-txt">
@@ -227,7 +227,7 @@
         </article>
         <article class="rv-one t-alex" data-dur="46.07">
           <button class="rv-vid" type="button" data-video="media/alex.mp4" data-title="Reels для Арины Алекс" aria-label="Смотреть со звуком: Reels для Арины Алекс">
-            <video poster="media/alex.jpg" data-src="media/rv/alex.mp4" muted playsinline preload="none"></video>
+            <video data-poster="media/m/alex.webp" data-src="media/rv/alex.mp4" data-src-m="media/m/rv-alex.mp4" muted playsinline preload="none"></video>
             <span class="rv-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Со звуком</span>
           </button>
           <div class="rv-txt">
@@ -237,7 +237,7 @@
         </article>
         <article class="rv-one t-film" data-dur="27.1">
           <button class="rv-vid" type="button" data-video="media/ufa1574-otryvki.mp4" data-title="Уфа 1574 · отрывки" aria-label="Смотреть со звуком: Уфа 1574 · отрывки">
-            <video poster="media/ufa1574-poster.jpg" data-src="media/rv/ufa.mp4" muted playsinline preload="none"></video>
+            <video data-poster="media/m/ufa1574-poster.webp" data-src="media/rv/ufa.mp4" data-src-m="media/m/rv-ufa.mp4" muted playsinline preload="none"></video>
             <span class="rv-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Со звуком</span>
           </button>
           <div class="rv-txt">
@@ -247,7 +247,7 @@
         </article>
         <article class="rv-one t-anna" data-dur="75.17"><svg class="rv-crane" viewBox="0 0 400 570" aria-hidden="true"><path d="M262 560V96M286 560V96M262 560L286 536M262 536H286M286 536L262 512M262 512H286M262 512L286 488M262 488H286M286 488L262 464M262 464H286M262 464L286 440M262 440H286M286 440L262 416M262 416H286M262 416L286 392M262 392H286M286 392L262 368M262 368H286M262 368L286 344M262 344H286M286 344L262 320M262 320H286M262 320L286 296M262 296H286M286 296L262 272M262 272H286M262 272L286 248M262 248H286M286 248L262 224M262 224H286M262 224L286 200M262 200H286M286 200L262 176M262 176H286M262 176L286 152M262 152H286M286 152L262 128M262 128H286M262 128L286 104M262 104H286M40 96H286M46 112H262M40 96L46 112M46 112L55 96L64 112M64 112L73 96L82 112M82 112L91 96L100 112M100 112L109 96L118 112M118 112L127 96L136 112M136 112L145 96L154 112M154 112L163 96L172 112M172 112L181 96L190 112M190 112L199 96L208 112M208 112L217 96L226 112M226 112L235 96L244 112M244 112L253 96L262 112M286 96H392M286 112H384M392 96L384 112M286 112L294 96L302 112M302 112L310 96L318 112M318 112L326 96L334 112M334 112L342 96L350 112M350 112L358 96L366 112M366 112L374 96L382 112M350 112h30v26h-30zM350 125h30M262 96L274 40L286 96M274 40L60 96M274 40L388 96M240 114h22v22h-22zM240 124h22M104 112h16v6h-16zM112 118V262M106 262a6 6 0 1 0 12 0M112 268v8a6 6 0 1 1-6 6M80 300L112 286L144 300M70 300h84v10h-84zM70 305h84M232 560h84M244 560l18-18M304 560l-18-18"/></svg>
           <button class="rv-vid" type="button" data-video="media/anna-pto.mp4" data-title="Reels из урока ПТО" aria-label="Смотреть со звуком: Reels из урока ПТО">
-            <video poster="media/anna-pto.jpg" data-src="media/rv/anna.mp4" muted playsinline preload="none"></video>
+            <video data-poster="media/m/anna-pto.webp" data-src="media/rv/anna.mp4" data-src-m="media/m/rv-anna.mp4" muted playsinline preload="none"></video>
             <span class="rv-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Со звуком</span>
           </button>
           <div class="rv-txt">
@@ -257,7 +257,7 @@
         </article>
       </div>
       <div class="rv-tl">
-        <div class="rv-track"><button class="rv-clip" type="button" style="--d:51.4" aria-label="Отзыв: Дима"><span class="rv-strip" style="background-image:url(media/rv/dima-strip.jpg)"></span><span class="rv-nm">Дима</span></button><button class="rv-clip" type="button" style="--d:46.07" aria-label="Отзыв: Арина"><span class="rv-strip" style="background-image:url(media/rv/alex-strip.jpg)"></span><span class="rv-nm">Арина</span></button><button class="rv-clip" type="button" style="--d:27.1" aria-label="Отзыв: Денис"><span class="rv-strip" style="background-image:url(media/rv/ufa-strip.jpg)"></span><span class="rv-nm">Денис</span></button><button class="rv-clip" type="button" style="--d:75.17" aria-label="Отзыв: Анна"><span class="rv-strip" style="background-image:url(media/rv/anna-strip.jpg)"></span><span class="rv-nm">Анна</span></button></div>
+        <div class="rv-track"><button class="rv-clip" type="button" style="--d:51.4" aria-label="Отзыв: Дима"><span class="rv-strip" data-bg="media/rv/dima-strip.jpg"></span><span class="rv-nm">Дима</span></button><button class="rv-clip" type="button" style="--d:46.07" aria-label="Отзыв: Арина"><span class="rv-strip" data-bg="media/rv/alex-strip.jpg"></span><span class="rv-nm">Арина</span></button><button class="rv-clip" type="button" style="--d:27.1" aria-label="Отзыв: Денис"><span class="rv-strip" data-bg="media/rv/ufa-strip.jpg"></span><span class="rv-nm">Денис</span></button><button class="rv-clip" type="button" style="--d:75.17" aria-label="Отзыв: Анна"><span class="rv-strip" data-bg="media/rv/anna-strip.jpg"></span><span class="rv-nm">Анна</span></button></div>
         <span class="rv-head" aria-hidden="true"><i>0:00</i></span>
       </div>
     </div>
@@ -265,7 +265,7 @@
 
   <section class="sec" id="mama">
     <div class="mama reveal-up">
-      <div class="mama-photo"><img src="media/mama.jpg" alt="Анастасия, мастер массажа лица" loading="lazy"></div>
+      <div class="mama-photo"><img src="media/m/mama.webp" decoding="async" alt="Анастасия, мастер массажа лица" loading="lazy"></div>
       <div class="mama-text">
         <h2>Ролики для мамы</h2>
         <p>«Симфония клеток» выше сделана для неё. Анастасия — мастер массажа лица в Уфе. Работает по методике «Софрофейс»: скульптурно-буккальный массаж лица, шеи и головы.</p>
@@ -299,7 +299,6 @@
   </div>
 </section>
 
-<a class="sticky-cta" href="https://t.me/semechka1106" target="_blank" rel="noopener">Написать в Telegram</a>
 <div class="cursor" aria-hidden="true"><span>Смотреть</span></div>
 
 <div class="modal" hidden>
@@ -310,6 +309,6 @@
   </div>
 </div>
 
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>

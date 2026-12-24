@@ -190,7 +190,7 @@ if (mouse) addEventListener('pointermove', e => { cur.style.left = e.clientX + '
 
 // Окно с видео
 const modal = $('.modal'), mv = $('.modal video');
-const COVER = { showreel: 1, 'anna-pto': 1, simfoniya: 1, 'dima-buulash': 1, alex: 1, 'ufa1574-otryvki': 'ufa1574-poster' };
+const COVER = { showreel: 1, 'anna-pto': 1, simfoniya: 1, 'dima-buulash': 1, 'ufa1574-otryvki': 'ufa1574-poster' };
 function openVideo(src, title) {
   $('.modal-title').textContent = title || '';
   const n = src.split('/').pop().replace('.mp4', ''), c = COVER[n];
@@ -253,7 +253,7 @@ if (rvBox) {
         const o = { duration: 760, easing: EASE };
         const w = b.animate([{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], o);
         anims = [w, a.animate([{ transform: 'none' }, { transform: `translateX(${-dir * 9}%)` }], o)];
-        [...b.querySelectorAll('.rv-vid,blockquote,.rv-own,.rv-say,.rv-who')].forEach((el, i) =>
+        [...b.querySelectorAll('.rv-vid,blockquote,.rv-who')].forEach((el, i) =>
           anims.push(el.animate([{ transform: `translateX(${dir * 90}px)` }, { transform: 'none' }], { duration: 900, delay: i * 50, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' })));
         w.finished.then(done).catch(() => {});
       }

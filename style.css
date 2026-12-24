@@ -292,6 +292,36 @@ html:not(.js) .rv-one mark{background-size:100% 82%}
   .rv-crane{height:80%}
 }
 
+/* ---------- ОТЗЫВЫ БЕЗ ВИДЕО: переписка ---------- */
+.says{margin-top:clamp(56px,6.5vw,96px);display:grid;gap:18px}
+.says-h{font:600 clamp(24px,2.3vw,34px)/1.1 var(--display);letter-spacing:-.03em;margin-bottom:10px}
+.say{display:flex;align-items:flex-end;gap:16px;max-width:min(780px,86%)}
+.say-me{flex-direction:row-reverse;justify-self:end;max-width:min(640px,80%)}
+.say-ava{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--honey-2);color:var(--ink);font:600 20px/1 var(--display)}
+.say-me .say-ava{background:var(--ink)}
+.say-ava svg{width:26px;height:26px}
+.say-b{--f:#FFFDF9;position:relative;padding:20px 26px 22px;border-radius:24px 24px 24px 6px;background:var(--f);box-shadow:0 18px 34px -28px rgba(60,35,15,.55)}
+.say-me .say-b{--f:var(--honey-2);border-radius:24px 24px 6px 24px}
+.say-tail{position:absolute;left:-9px;bottom:0;width:18px;height:20px;fill:var(--f)}
+.say-me .say-tail{left:auto;right:-9px;transform:scaleX(-1)}
+.say-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:8px;font-size:15px;line-height:1.35}
+.say-n b{font:600 17px/1.3 var(--display);letter-spacing:-.015em}
+.say-n span{color:var(--ink-2)}
+.say-me .say-n span{color:rgba(36,29,23,.76)}
+.say blockquote,.say-t{font-size:clamp(17px,1.4vw,20px);line-height:1.5;text-wrap:pretty}
+.js .reveal-pop{opacity:0;transform:translateY(14px) scale(.86);transform-origin:46px 100%;transition:opacity .35s ease-out,transform .75s var(--ease)}
+.js .say-me.reveal-pop{transform-origin:calc(100% - 46px) 100%}
+.js .say~.say{transition-delay:.28s}
+.js .reveal-pop.in{opacity:1;transform:none}
+@media (max-width:640px){
+  .say,.say-me{max-width:100%;gap:12px}
+  .say{padding-right:18px}
+  .say-me{padding:0 0 0 18px}
+  .say-ava{width:36px;height:36px;font-size:16px}
+  .say-ava svg{width:20px;height:20px}
+  .say-b{padding:16px 18px 17px}
+}
+
 /* ---------- МАМА ---------- */
 .mama{display:grid;grid-template-columns:minmax(240px,400px) 1fr;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(20px,3vw,40px);border-radius:calc(var(--r) + 8px);background:var(--bg-2)}
 .mama-photo{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden}
@@ -427,6 +457,6 @@ html{overscroll-behavior-x:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
-  .hang .htag,.js .reveal-up,.js .reveal-scale,.js .split .ln>span{opacity:1;transform:none}
+  .hang .htag,.js .reveal-up,.js .reveal-scale,.js .reveal-pop.reveal-pop,.js .split .ln>span{opacity:1;transform:none}
   .hang .htag{translate:-50% 0}
 }

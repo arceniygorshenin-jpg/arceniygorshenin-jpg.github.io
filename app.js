@@ -18,7 +18,7 @@ $$('[data-poster],[data-bg]').forEach(el => near.observe(el));
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
-$$('.split, .reveal-up, .reveal-scale').forEach((el, i) => {
+$$('.split, .reveal-up, .reveal-scale, .reveal-pop').forEach((el, i) => {
   if (el.closest('.hero')) el.style.transitionDelay = (i * .08) + 's';
   io.observe(el);
 });

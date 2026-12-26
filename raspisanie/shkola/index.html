@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Расписание</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#bccbff;color:#10132b;font:600 20px system-ui,sans-serif;text-align:center}</style></head><body><p id="m">Открываю расписание…</p><script>
+(async function(){var m=document.getElementById('m'),k=location.hash.slice(1);try{k=k||localStorage.getItem('rasp-k')||''}catch(e){}
+if(!k){m.textContent='Нужна полная ссылка, вместе с частью после знака #';return}
+try{var s=atob(k.replace(/-/g,'+').replace(/_/g,'/')),u=Uint8Array.from(s,function(x){return x.charCodeAt(0)});
+var r=await fetch('d.bin',{cache:'no-cache'});if(!r.ok)throw{name:'net'};var b=new Uint8Array(await r.arrayBuffer());
+var K=await crypto.subtle.importKey('raw',u,'AES-GCM',false,['decrypt']),d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12));
+try{localStorage.setItem('rasp-k',k)}catch(e){}var h=new TextDecoder().decode(d);document.open();document.write(h);document.close()}
+catch(e){m.textContent=e.name==='OperationError'||e.name==='DataError'||e.name==='InvalidCharacterError'?'Ссылка неполная или с ошибкой':'Не загрузилось. Проверьте интернет и обновите страницу'}})()
+</script></body></html>

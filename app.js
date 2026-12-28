@@ -190,7 +190,7 @@ if (mouse) addEventListener('pointermove', e => { cur.style.left = e.clientX + '
 
 // Окно с видео
 const modal = $('.modal'), mv = $('.modal video');
-const COVER = { showreel: 1, 'anna-pto': 1, simfoniya: 1, 'dima-buulash': 1, 'ufa1574-otryvki': 'ufa1574-poster' };
+const COVER = { showreel: 1, 'evgeniya-sergey': 1, 'anna-pto': 1, simfoniya: 1, 'dima-buulash': 1, 'ufa1574-otryvki': 'ufa1574-poster' };
 function openVideo(src, title) {
   $('.modal-title').textContent = title || '';
   const n = src.split('/').pop().replace('.mp4', ''), c = COVER[n];

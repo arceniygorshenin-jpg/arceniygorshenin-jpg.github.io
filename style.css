@@ -176,9 +176,9 @@ img,video{display:block;max-width:100%}
 }
 
 /* ---------- РАБОТЫ ---------- */
-.works{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,26px)}
 .work{display:flex;flex-direction:column;gap:16px;text-align:left}
-.work:nth-child(3n+2){margin-top:clamp(0px,6vw,90px)}
+.work:nth-child(2n){margin-top:clamp(0px,4.4vw,64px)}
 .work-media{position:relative;display:block;aspect-ratio:9/14;border-radius:var(--r);overflow:hidden;background:var(--bg-2);
   box-shadow:0 30px 50px -40px rgba(60,35,15,.55);transform:translateZ(0)}
 .work-media img,.work-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .5s}
@@ -269,6 +269,17 @@ html:not(.js) .rv-one mark{background-size:100% 82%}
 .js .rv-one.lit .rv-stamp{opacity:1;animation:stamp .45s cubic-bezier(.3,0,.2,1) .75s backwards}
 @keyframes stamp{from{opacity:0;transform:scale(1.7);filter:blur(3px)}}
 
+.t-evgeniya{--b:#14171C;--c:#F6F3EC;--s:#FFC457;--q:600 clamp(18px,1.75vw,25px)/1.46 "Geologica",var(--body);--ls:-.022em}
+.t-evgeniya mark{background:none;padding:0;margin:0;color:inherit;transition:color .7s}
+.t-evgeniya.lit mark{color:#FFC457}.t-evgeniya.lit mark~mark{transition-delay:.45s}
+html:not(.js) .t-evgeniya mark{color:#FFC457}
+.t-evgeniya .rv-txt{max-width:33em;padding-right:0}
+.rv-five{position:absolute;z-index:-1;right:clamp(16px,3.4vw,54px);top:50%;width:clamp(170px,16.500vw,240px);height:auto;translate:0 -50%;rotate:6deg}
+@media (min-width:761px) and (max-width:1180px){.rv-five{display:none}}
+.rv-win{display:inline-flex;justify-self:start;gap:5px;padding:8px 11px;border-radius:99px;background:rgba(246,243,236,.1)}
+.rv-win i{width:9px;height:14px;border-radius:3px;background:rgba(246,243,236,.24);transition:background .4s}
+.lit .rv-win i{background:#FFC457}
+.rv-win i:nth-child(2){transition-delay:.18s}.rv-win i:nth-child(3){transition-delay:.36s}.rv-win i:nth-child(4){transition-delay:.54s}.rv-win i:nth-child(5){transition-delay:.72s}
 .t-dima{--b:linear-gradient(110deg,#B7B2C9,#D9D5DD 55%,#ECE8E1);--c:#26212E;--m:#FFD84D;--q:600 clamp(17px,1.72vw,24px)/1.5 "Montserrat",var(--body)}
 .t-film{--b:radial-gradient(120% 140% at 12% 0,#37312A,#1C1916 60%);--c:#EFE4CF;--q:400 clamp(22px,2.4vw,35px)/1.32 "Forum",serif;--ls:0}
 .t-film .rv-who b{color:#D9B670}
@@ -300,6 +311,8 @@ html:not(.js) .rv-one mark{background-size:100% 82%}
   .rv-strip{height:50px;border-radius:10px}
   .rv-head{height:70px}
   .rv-crane{height:80%}
+  .t-evgeniya .rv-win{grid-area:2/1/3/3;margin-top:4px}
+  .rv-five{top:16px;right:18px;width:clamp(74px,23vw,104px);translate:none}
 }
 
 /* ---------- ОТЗЫВЫ БЕЗ ВИДЕО: только слова клиентов, все в одном виде ---------- */
@@ -414,7 +427,6 @@ html{overscroll-behavior-x:none}
   .nav{display:none}
   .top-cta{margin-left:auto}
   .works{grid-template-columns:repeat(2,1fr)}
-  .work:nth-child(3n+2){margin-top:0}
   .work:nth-child(2n){margin-top:clamp(0px,8vw,60px)}
   .steps{grid-template-columns:repeat(2,1fr);row-gap:40px}
   .steps-line{display:none}

@@ -2,6 +2,8 @@
 const SHOP={tel:'+79871351525',mail:'bearing-102@yandex.ru',chasy:{1:[9,18],2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[10,15]}}; // часы Уфы, воскресенье выходной
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const TIHO=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// слабый интернет или экономия трафика: без покадрового движения
+const LEGKO=(c=>!!c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))(navigator.connection);
 const rub=n=>'от '+String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0₽', mm=n=>String(n).replace('.',',');
 const ikon=i=>`<svg aria-hidden="true"><use href="#i-${i}"/></svg>`, bezop=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const zagr=src=>new Promise((ok,no)=>{const i=new Image;i.decoding='async';i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=no;i.src=src});
@@ -43,6 +45,6 @@ if(location.protocol==='file:')$$('a[href]').forEach(a=>{const h=a.getAttribute(
 
 /* ---------- появление блоков и слова */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-$$('.zag,.pult,.ocenka,.hvalyat,.kak,.tekst,.beda').forEach(e=>e.classList.add('vsplyv'));$$('.vsplyv').forEach(e=>io.observe(e));
+$$('section:not(.podbor)>.zag,.ocenka,.hvalyat,.kak,.tekst,.beda').forEach(e=>e.classList.add('vsplyv'));$$('.vsplyv').forEach(e=>io.observe(e));
 (()=>{const s=$('#slovami');if(!s)return;s.innerHTML=s.textContent.trim().split(/ +/).map(w=>`<i>${w}</i>`).join(' ');const w=$$('i',s);if(TIHO){w.forEach(i=>i.classList.add('da'));return}
   const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();w.forEach((i,k)=>setTimeout(()=>i.classList.add('da'),k*90))}},{threshold:.8});o.observe(s)})();

@@ -30,15 +30,6 @@ section{padding:64px var(--pole)}
 .status{margin-left:auto;font-size:14px;line-height:20px;font-weight:500;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .status:before{content:'';width:8px;height:8px;border-radius:50%;background:#7B848B}.status.da:before{background:#16864A}
 
-/* первый экран */
-.pervyi{padding:88px 0 40px;min-height:calc(100svh - 80px);display:flex;flex-direction:column;overflow:clip}
-.slova{padding:0 var(--pole)}
-.scena{position:relative;width:min(100vw,54svh,560px);min-width:280px;aspect-ratio:1;margin:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-.scena:active{cursor:grabbing}.scena canvas{position:absolute;left:-6%;top:-6%;width:146%;height:112%;pointer-events:none}.zapas{width:100%;height:100%;pointer-events:none}.zhiv .zapas{visibility:hidden}
-.podpis{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 var(--pole);max-width:560px;width:100%;margin:0 auto}
-.chto{flex:1;min-height:56px;border-radius:16px;text-align:center}
-.chto strong{display:block;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.02em}.chto span{font-size:14px;line-height:20px;color:var(--ser);text-decoration:underline;text-decoration-color:var(--lin);text-underline-offset:4px}
-
 /* подбор */
 .pult{background:var(--belyi);border-radius:32px;padding:12px;max-width:1100px}
 .vkladki{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fon);border-radius:20px;padding:4px}
@@ -67,7 +58,7 @@ section{padding:64px var(--pole)}
 .plitka{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--list);border-radius:24px;padding:16px;min-height:200px;overflow:hidden;transition:background-color .3s var(--e),transform .3s var(--e)}
 .plitka strong{font-size:18px;line-height:28px;font-weight:600;letter-spacing:-.02em}.plitka span{font-size:14px;line-height:20px;color:var(--ser)}
 .plitka img{margin:auto -4px -4px;width:calc(100% + 8px);height:112px;object-fit:contain;object-position:50% 100%;transition:transform .7s var(--e)}
-@media(hover:hover){.plitka:hover{background:var(--belyi)}.plitka:hover img{transform:translate(4px,-2px) scale(1.04)}}
+@media(hover:hover){.plitka:hover{background:var(--belyi)}.plitka:hover img{transform:scale(1.04)}}
 .plitka:last-child:nth-child(odd){grid-column:1/-1}
 
 /* внутри */
@@ -75,7 +66,7 @@ section{padding:64px var(--pole)}
 .slovami{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em;margin:24px 0 16px;max-width:560px}
 .slovami i{font-style:normal;opacity:.3;transition:opacity .6s var(--e)}.slovami i.da{opacity:1}
 .vnutri .melko{color:#A9B0B6;max-width:420px}.vn-k{display:grid;justify-items:center;margin-top:24px}
-.razbor{position:relative;width:min(100%,440px);aspect-ratio:900/1278;margin:0 auto}.razbor canvas{width:100%;height:100%}
+.razbor{position:relative;width:min(100%,440px);aspect-ratio:900/1278;margin:0 auto}.razbor canvas,.razbor .zapas{width:100%;height:100%;object-fit:contain}
 #metki li{position:absolute;font-size:14px;line-height:20px;font-weight:500;opacity:0;transition:opacity .5s var(--e);display:flex;align-items:center;gap:8px;color:#D6DADD}
 #metki.da li{opacity:1;transition-delay:calc(var(--k)*90ms)}
 #metki li:before{content:'';width:20px;height:2px;background:var(--kr);flex:none}#metki li.p{flex-direction:row}#metki li.l{flex-direction:row-reverse}
@@ -119,16 +110,11 @@ dialog::backdrop{background:rgba(24,24,24,.5);opacity:0;transition:opacity .5s v
  h1{font-size:72px;line-height:72px;letter-spacing:-.045em}h2{font-size:48px;line-height:48px;letter-spacing:-.04em}
  section{padding-top:96px;padding-bottom:96px}
  .shapka{left:50%;right:auto;transform:translateX(-50%);width:min(1280px,calc(100vw - 48px));height:64px;padding:0 12px 0 16px;gap:32px;top:16px}.shapka nav{display:flex;gap:24px;font-size:14px;line-height:20px;font-weight:500}.shapka nav a{text-decoration:none;padding:12px 0}.shapka nav a:hover{color:var(--kr)}
- .pervyi{min-height:min(100svh,960px);padding:96px var(--pole) 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:1fr auto;column-gap:24px}
- .slova{padding:0;align-self:center;grid-row:1/3}.slova h1{max-width:680px}.pod{font-size:20px;line-height:28px;max-width:440px;margin:24px 0 32px}
- .scena{width:min(100%,72svh,680px)}.podpis{max-width:440px}
  .pult{padding:16px}.vkladki{max-width:440px}.telo{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center;padding:24px 24px 16px}.chertezh{max-height:360px}
  .vnutri{margin:0 24px;padding:64px 64px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px}.slovami{font-size:36px;line-height:40px}.razbor{width:min(100%,560px);grid-column:2;grid-row:1/3}.vn-t{align-self:end}.vn-k{align-self:start;justify-items:start;margin-top:0}#metki li{font-size:16px;line-height:24px}#metki li:before{width:40px}
  .otzyvy{grid-template-columns:1fr 1.4fr}.ocenka{padding:40px}.ocenka strong{font-size:128px}.hvalyat{padding:40px}.dva article{padding:32px}
  .kontakty{padding:0 var(--pole) 96px;grid-template-columns:1fr 1fr;align-items:center;gap:64px}.gde{padding:0}
  footer{padding:40px var(--pole)}}
-@media(max-height:700px) and (max-width:999px){h1{font-size:30px;line-height:36px}.pervyi{padding-top:80px;padding-bottom:16px}.scena{width:min(100vw,46svh)}}
-@media(orientation:landscape) and (max-height:500px) and (max-width:999px){.pervyi{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}.slova{grid-row:1/3;align-self:center}.scena{width:min(46vw,60svh);min-width:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01s!important;transition-delay:0s!important}.vsplyv{transform:none}}
 @media print{.niz,.shapka{display:none}}
 
@@ -146,7 +132,7 @@ dialog::backdrop{background:rgba(24,24,24,.5);opacity:0;transition:opacity .5s v
  .shapka nav a{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.02em;text-decoration:none;padding:12px 16px;border-radius:16px}.shapka nav a[aria-current]{background:var(--fon)}}
 .shapka nav a[aria-current]{color:var(--kr)}
 @media(max-width:359px){.shapka .status{font-size:12px;gap:4px}.logo img{width:28px;height:28px}.shapka{gap:8px}}
-a.chto{display:block;text-decoration:none;padding:4px 0}a.plitka{text-decoration:none}
+a.plitka{text-decoration:none}
 dd small{color:var(--ser);font-size:14px;line-height:20px;font-weight:400}
 
 .kak h2{font-size:30px;line-height:36px;margin-bottom:24px}.kak{padding-top:0}
@@ -192,7 +178,6 @@ footer ul{display:grid;gap:4px;align-content:start;font-size:16px;line-height:24
  .legenda{list-style:none;padding:0;counter-reset:l;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:8px;font-size:14px;line-height:24px;font-weight:500}.legenda li{counter-increment:l;display:flex;gap:8px}.legenda li:before{content:counter(l)}
  .chertezh{max-height:176px;margin-top:8px}
  .bystro{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px}.bystro::-webkit-scrollbar{display:none}.bystro button{flex:none}
- .scena{width:min(100vw,calc(100svh - 404px));min-width:216px}
 }
 @media(min-width:700px){#metki b{display:none}}
 @media(max-width:400px){.shapka{padding:0 12px 0 8px;gap:8px}.shapka .status{font-size:12px;line-height:16px;gap:4px}.shapka .logo{font-size:16px;line-height:24px;gap:4px}.shapka .logo img{width:28px;height:28px}}
@@ -200,23 +185,11 @@ footer ul{display:grid;gap:4px;align-content:start;font-size:16px;line-height:24
 @media(min-width:1000px){.pult,.spros ul{max-width:none}.spros ul{grid-template-columns:1fr 1fr}
  .para{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:32px var(--pole);align-items:start}.para>section{padding:0}.para .list{max-width:none}.para .teksty{grid-template-columns:1fr}}
 
-/* ===== техника выезжает из подшипника: карточки каталога и верх разделов ===== */
-.scena.mini,.scena.odna{min-width:0;cursor:inherit;touch-action:auto;margin:auto 0 0}
-.scena.mini{display:block;width:78%;max-width:176px;align-self:flex-start;margin-left:-4px;margin-bottom:-4px;font-style:normal}
-.scena .zapas{object-fit:contain}.scena.mini canvas,.scena.odna canvas{transition:none}
-.plitka .scena img{margin:0;width:100%;height:100%;object-position:50% 50%}
-@media(hover:hover){.plitka:hover .scena img{transform:none}}
-.scena.odna{width:min(74%,36svh,320px);margin:16px auto 0;left:-6%}
-@media(min-width:1000px){.scena.odna{width:min(76%,60svh,480px);margin:0 auto}.scena.mini{max-width:none;width:80%}}
-.verh{overflow-x:clip}
-.scena.mini{width:92%;max-width:220px}
-@media(min-width:1000px){.scena.mini{max-width:none;width:90%}}
 .svoi{margin-top:8px;font-size:14px;line-height:20px;color:var(--ser);text-align:center}.tekst-kn{font:inherit;font-weight:600;color:var(--kr);padding:12px 4px;text-decoration:underline;text-underline-offset:3px}
 .spros-d{margin-top:24px}
 .status{white-space:nowrap}.status i{font-style:normal}.shapka .logo{min-height:44px}
 @media(max-width:340px){.status i{display:none}}
 .status,.shapka .status{gap:0}.status:before{flex:none;margin-right:6px}
-@media(max-width:699px){.scena.odna{width:min(82%,40svh,340px)}}
 
 /* касания и мелочи по проверке на телефоне */
 .verh>div{min-width:0}.stop main,.stop footer,.stop .niz{pointer-events:none}html:has(dialog[open]){overflow:hidden}
@@ -224,10 +197,54 @@ dd a{display:flex;width:fit-content;align-items:center;min-height:44px}.ocenka p
 @media(max-width:699px){footer ul{gap:0}}
 @media(max-width:340px){.dalshe img{width:96px}}
 
-/* ===== первый экран стоит, пока листаешь: подшипник крутится, машины сменяются ===== */
+/* тянешь вниз с самого верха: страница не обновляется */
 html{overscroll-behavior-y:none}
-@media(min-height:600px) and (prefers-reduced-motion:no-preference){
- .trassa:after{content:'';display:block;height:76svh}
- .pervyi{position:sticky;top:0}
-}
-@media(min-height:600px) and (min-width:1000px) and (prefers-reduced-motion:no-preference){.pervyi{min-height:100svh}}
+
+/* ===== тёмный первый экран, подшипник собирается из частей и крутится (Арсений 28.12: без машин внутри, не огромный, интересно) ===== */
+.pervyi{position:relative;background:var(--noch);color:#fff;padding:0;height:calc(100svh + 32px);min-height:600px;overflow:clip;display:flex;flex-direction:column}
+.slova{position:relative;z-index:2;padding:96px var(--pole) 0;pointer-events:none}.slova>*{pointer-events:auto}
+.pervyi .pod{color:#B4BABF;max-width:440px}
+.ishi{display:flex;gap:4px;margin-top:20px;padding:4px;border-radius:20px;background:#313131;max-width:440px;transition:background-color .3s var(--e)}
+.ishi:focus-within{background:#3b3b3b}.ishi input{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff;padding:12px 16px;font-size:18px;line-height:24px;font-weight:500}.ishi input::placeholder{color:#A9B0B6;opacity:1}
+.bez-nomera{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;color:#fff;font-weight:500;text-decoration:none}.bez-nomera svg{width:20px;height:20px;transition:transform .5s var(--e)}
+.krug{--w:clamp(360px,calc((100svh - 580px)*1.42),132vw);position:relative;z-index:1;order:2;flex:none;width:var(--w);aspect-ratio:1;align-self:center;left:2%;margin-top:calc((100svh - 664px)*.2 - var(--w)*.125);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.krug img,.krug canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.krug canvas{opacity:0;transition:opacity .35s var(--e)}.krug.zhiv canvas{opacity:1}
+.podbor{position:relative;z-index:3;margin-top:-32px;background:var(--fon);border-radius:32px 32px 0 0}
+@media(max-width:389px){.pervyi h1{font-size:30px;line-height:36px}.ishi input{font-size:16px;padding:12px 8px 12px 12px}.ishi .knopka{padding:12px 16px}}
+@media(max-width:340px){.pervyi h1{font-size:24px;line-height:32px}.ishi input{padding-right:0}.ishi .knopka{padding:12px}}
+@media(orientation:landscape) and (max-height:560px) and (max-width:999px){.pervyi{min-height:0;height:max(calc(100svh + 32px),400px)}.slova{padding-top:80px;max-width:62vw}.pervyi .pod{display:none}.krug{--w:125svh;position:absolute;left:auto;right:-12vw;top:48%;margin:0;transform:translateY(-50%)}.pervyi h1{font-size:30px;line-height:36px}.ishi{margin-top:12px}}
+@media(min-width:1000px){.pervyi{height:calc(100svh + 32px);min-height:680px;max-height:1112px}.slova{height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:64px var(--pole) 32px}.slova h1{max-width:640px}.pervyi .pod{font-size:20px;line-height:28px;margin-top:24px}.ishi{width:440px;margin-top:32px}.bez-nomera{margin-top:12px}
+ .krug{--w:min(62vw,106svh,1080px);position:absolute;margin:0;left:auto;right:calc(max(25vw,50vw - 380px) - var(--w)/2);top:50%;transform:translateY(-50%);cursor:pointer}}
+@media(hover:hover){.bez-nomera:hover svg{transform:translateX(4px)}}
+/* шапка и нижняя панель тёмные на всех страницах, красный только у главного действия */
+.shapka{background:rgba(31,31,31,.94);color:#fff}.logo{color:#fff}footer .logo{color:var(--ink)}.burger i{background:#fff}
+.shapka nav a:hover{color:#fff;opacity:.7}.shapka nav a[aria-current]{color:#fff}
+@media(max-width:999px){.shapka nav{background:#272727}.shapka nav a[aria-current]{background:#313131}}
+@media(min-width:1000px){.shapka nav a[aria-current]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}}
+.niz{background:rgba(24,24,24,.96)}.niz .temn{background:#3b3b3b}
+.baraban [aria-selected=true],.kak li:before,.ssylka,.stroka svg{color:var(--ink)}.kak a,.tekst-kn{color:var(--ink)}
+.ocenka{background:var(--noch)}
+#metki li:before{background:#7B848B}@media(max-width:699px){#metki b,.legenda li:before{background:#fff;color:var(--ink)}}
+.chertezh text{font-size:15px;font-weight:500}
+/* каталог: крупнее и спокойнее */
+.plitka img{height:128px;margin:auto 0 0;width:100%}
+@media(min-width:700px){.plitka img{height:168px}}
+@media(min-width:1000px){.setka{grid-template-columns:repeat(12,1fr)}.plitka{grid-column:span 4;min-height:340px;padding:28px}.plitka:nth-child(n+7){grid-column:span 3;min-height:300px}.plitka:last-child:nth-child(odd){grid-column:span 4}.plitka img{height:210px}.plitka:nth-child(n+7) img{height:170px}.plitka strong{font-size:20px}}
+
+/* ---------- правки по проверке */
+[hidden]{display:none!important}
+.itog{grid-template-columns:minmax(0,1fr)}.itog p,.itog strong{overflow-wrap:anywhere}.itog .knopka{white-space:normal;min-width:0}
+.chertezh{transition:opacity .4s var(--e)}
+.plitka img{padding-top:12px}
+dl div:has(dd a) dt{padding-top:10px}
+.ishi:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
+.shapka :focus-visible,.pervyi :focus-visible,.vnutri :focus-visible,.beda :focus-visible,.ocenka :focus-visible,.niz :focus-visible{outline-color:#fff}.ishi input:focus-visible{outline:0}
+.barabany>div:has(.baraban:focus-visible){outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+@media(max-width:999px){.chertezh.bled{display:none}}
+@media(max-width:389px){.plitka{padding:16px 12px}.plitka strong{font-size:16px;line-height:24px}}
+@media(max-width:340px){.plitka strong{font-size:14px;line-height:20px}}
+@media(min-width:1000px){.pravo{grid-column:2;grid-row:1}.telo{min-height:440px}.chertezh{grid-column:1;grid-row:1}.chertezh.bled{opacity:.14}.vnutri{padding-left:max(64px,calc(50vw - 664px));padding-right:max(64px,calc(50vw - 664px))}}
+/* низкие телефоны: подшипник целиком между ссылкой и нижней панелью */
+@media(max-width:699px) and (max-height:760px) and (orientation:portrait){.krug{--w:clamp(280px,calc((100svh - 428px)*1.3),360px);margin-top:-20px}}
+@media(max-width:699px) and (max-height:600px) and (orientation:portrait){.pervyi{min-height:0;height:max(calc(100svh + 32px),560px)}.pervyi .pod{display:none}.slova{padding-top:84px}.krug{margin-top:-12px}}
+@media(min-width:1000px) and (max-width:1120px){.krug{--w:min(60vw,106svh)}}

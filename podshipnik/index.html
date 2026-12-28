@@ -6,11 +6,11 @@
 <title>Магазин «Подшипник» в Уфе: подшипники и сальники, Айская, 46</title>
 <meta name="description" content="Любые виды подшипников в Уфе оптом и в розницу. В наличии и под заказ. г. Уфа, ул. Айская 46, тел.: +7 (987) 135-15-25">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#E3E7EA">
+<meta name="theme-color" content="#181818">
 <meta property="og:title" content="Магазин «Подшипник» в Уфе: подшипники и сальники, Айская, 46"><meta property="og:description" content="Любые виды подшипников в Уфе оптом и в розницу. В наличии и под заказ. г. Уфа, ул. Айская 46, тел.: +7 (987) 135-15-25"><meta property="og:image" content="https://arceniygorshenin-jpg.github.io/podshipnik/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="ru_RU">
 <link rel="icon" href="img/znak.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/geist-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/krug/00.webp" as="image">
+<link rel="preload" as="image" href="img/svet.webp"><link rel="preload" as="script" href="podshipnik3d.js">
 <link rel="stylesheet" href="stil.css">
 </head>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoPartsStore", "name": "Подшипник", "url": "https://bearing102.ru/", "telephone": ["+79871351525", "+73472989695"], "email": "bearing-102@yandex.ru", "address": {"@type": "PostalAddress", "addressLocality": "Уфа", "streetAddress": "Айская, 46", "postalCode": "450078", "addressCountry": "RU"}, "openingHours": ["Mo-Fr 09:00-18:00", "Sa 10:00-15:00"]}</script>
@@ -34,24 +34,15 @@
   <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
 <main id="verh">
-<div class="trassa" id="trassa">
-<section class="pervyi" aria-label="Главное">
+<section class="pervyi" id="pervyi" aria-label="Главное">
+  <div class="krug" id="scena"><canvas id="krug" role="img" aria-label="Стальной шариковый подшипник"></canvas></div>
   <div class="slova">
     <h1>Подшипники на&nbsp;всё, что&nbsp;крутится</h1>
     <p class="pod">Магазин в&nbsp;Уфе, Айская,&nbsp;46. Подберём по&nbsp;номеру, размеру или&nbsp;старому подшипнику.</p>
-    <div class="knopki tolko-shir"><a class="knopka krasn" href="#podbor">Подобрать подшипник</a><button class="knopka svetl" data-napisat="Здравствуйте! Нужен подшипник: "><svg><use href="#i-msg"/></svg>Написать</button></div>
-  </div>
-  <div class="scena" id="scena" role="group" aria-roledescription="карусель" aria-label="Для какой техники нужен подшипник">
-    <img class="zapas" src="img/krug/00.webp" width="1000" height="1000" alt="Стальной шариковый подшипник">
-    <canvas id="krug" aria-hidden="true"></canvas>
-  </div>
-  <div class="podpis">
-    <button class="krugl" id="nazad" aria-label="Предыдущая техника"><svg><use href="#i-l"/></svg></button>
-    <a class="chto" id="chto" href="для-легковых/" aria-live="polite"><strong id="imya">Легковые</strong><span id="cena">Цены от 200 ₽</span></a>
-    <button class="krugl" id="vpered" aria-label="Следующая техника"><svg><use href="#i-r"/></svg></button>
+    <form class="ishi" id="ishi" role="search"><input id="srazu" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" enterkeyhint="search" placeholder="Номер, например 6205" aria-label="Номер подшипника"><button class="knopka krasn">Найти</button></form>
+    <a class="bez-nomera" href="#podbor">Подобрать по&nbsp;размеру<svg aria-hidden="true"><use href="#i-r"/></svg></a>
   </div>
 </section>
-</div>
 
 <section class="podbor" id="podbor">
   <div class="zag"><h2>Подбор за&nbsp;пару касаний</h2><p>Номер выбит на&nbsp;кольце. Если он&nbsp;стёрся, измерьте подшипник штангенциркулем или&nbsp;линейкой.</p></div>
@@ -77,7 +68,7 @@
 
 <section class="katalog" id="katalog">
   <div class="zag"><h2>Что есть в&nbsp;магазине</h2><p>Оптом и&nbsp;в&nbsp;розницу, в&nbsp;наличии и&nbsp;под&nbsp;заказ. Нажмите на&nbsp;раздел, там виды и&nbsp;цены.</p></div>
-  <div class="setka" id="setka"><a class="plitka vsplyv" href="для-легковых/"><strong>Легковые</strong><span>от 200 ₽</span><i class="scena mini" data-vyezd="legkovaya"><img class="zapas" src="img/legkovaya.webp" alt="" loading="lazy" width="1000" height="700"></i></a><a class="plitka vsplyv" href="грузовых-автомобилей/"><strong>Грузовые</strong><span>от 600 ₽</span><i class="scena mini" data-vyezd="gruzovik"><img class="zapas" src="img/gruzovik.webp" alt="" loading="lazy" width="1000" height="700"></i></a><a class="plitka vsplyv" href="для-сельхозтехники/"><strong>Сельхозтехника</strong><span>виды и подбор</span><i class="scena mini" data-vyezd="traktor"><img class="zapas" src="img/traktor.webp" alt="" loading="lazy" width="1000" height="700"></i></a><a class="plitka vsplyv" href="стиральных-машин/"><strong>Стиральные машины</strong><span>от 75 ₽</span><img src="img/stiralka.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="электроинструмента/"><strong>Инструмент</strong><span>виды и подбор</span><img src="img/bolgarka.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="станков-и-оборудования/"><strong>Станки</strong><span>виды и подбор</span><img src="img/stanok.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="армированные-манжеты/"><strong>Сальники</strong><span>виды и подбор</span><img src="img/salnik.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="корпусные/"><strong>Корпусные узлы</strong><span>виды и подбор</span><img src="img/uzel.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="линеиные/"><strong>Линейные</strong><span>виды и подбор</span><img src="img/lineinyi.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="автозапчасти-на-иномарки/"><strong>Запчасти на иномарки</strong><span>виды и подбор</span><img src="img/zapchasti.webp" alt="" loading="lazy" width="1000" height="700"></a></div>
+  <div class="setka" id="setka"><a class="plitka vsplyv" href="для-легковых/"><strong>Легковые</strong><span>от 200 ₽</span><img src="img/legkovaya.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="грузовых-автомобилей/"><strong>Грузовые</strong><span>от 600 ₽</span><img src="img/gruzovik.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="для-сельхозтехники/"><strong>Сельхозтехника</strong><span>виды и подбор</span><img src="img/traktor.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="стиральных-машин/"><strong>Стиральные машины</strong><span>от 75 ₽</span><img src="img/stiralka.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="электроинструмента/"><strong>Инструмент</strong><span>виды и подбор</span><img src="img/bolgarka.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="станков-и-оборудования/"><strong>Станки</strong><span>виды и подбор</span><img src="img/stanok.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="армированные-манжеты/"><strong>Сальники</strong><span>виды и подбор</span><img src="img/salnik.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="корпусные/"><strong>Корпусные узлы</strong><span>виды и подбор</span><img src="img/uzel.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="линеиные/"><strong>Линейные</strong><span>виды и подбор</span><img src="img/lineinyi.webp" alt="" loading="lazy" width="1000" height="700"></a><a class="plitka vsplyv" href="автозапчасти-на-иномарки/"><strong>Запчасти на иномарки</strong><span>виды и подбор</span><img src="img/zapchasti.webp" alt="" loading="lazy" width="1000" height="700"></a></div>
 </section>
 
 <section class="kak" id="kak"><h2>Как заказать</h2><ol><li>Звоните, пишете или оставляете <a href="заказать-подшипник-или-сальник/">заявку</a></li><li>Подбираем подшипник, сальник или&nbsp;запчасть</li><li>Оплачиваете как&nbsp;удобно и&nbsp;забираете</li></ol></section>
@@ -121,5 +112,5 @@
 <ul><li><a href="заказать-подшипник-или-сальник/">Оставить заявку</a></li><li><a href="онлайн-консультация/">Вопросы и ответы</a></li><li><a href="доставка/">Доставка</a></li><li><a href="связаться-с-нами/">Контакты</a></li><li><a href="https://vk.com/podshipnik_ufa" target="_blank" rel="noopener">ВКонтакте</a></li></ul></footer>
 <div class="niz"><a class="knopka krasn" href="tel:+79871351525"><svg aria-hidden="true"><use href="#i-tel"/></svg>Позвонить</a><button class="knopka temn" data-napisat="Здравствуйте! Нужен подшипник: "><svg aria-hidden="true"><use href="#i-msg"/></svg>Написать</button></div>
 <dialog id="svyaz" aria-labelledby="s-imya"><button class="krugl zakr" data-zakryt aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-x"/></svg></button><h2 id="s-imya">Куда написать</h2><label class="pole"><span>Сообщение</span><textarea id="s-tekst" rows="4"></textarea></label><p class="melko">Проверьте текст, допишите номер, размер или машину и выберите, куда отправить. Фото прикрепите уже в чате.</p><div class="kanaly" id="kanaly"></div></dialog>
-<script src="obshee.js"></script><script src="vyezd.js"></script><script src="dannye.js"></script><script src="glavnaya.js"></script>
+<script src="obshee.js"></script><script src="dannye.js"></script><script src="podshipnik3d.js"></script><script src="glavnaya.js"></script>
 </body></html>

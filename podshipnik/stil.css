@@ -216,15 +216,13 @@ html{overscroll-behavior-y:none}
 @media(min-width:1000px){.pervyi{height:calc(100svh + 32px);min-height:680px;max-height:1112px}.slova{height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:64px var(--pole) 32px}.slova h1{max-width:640px}.pervyi .pod{font-size:20px;line-height:28px;margin-top:24px}.ishi{width:440px;margin-top:32px}.bez-nomera{margin-top:12px}
  .krug{--w:min(62vw,106svh,1080px);position:absolute;margin:0;left:auto;right:calc(max(25vw,50vw - 380px) - var(--w)/2);top:50%;transform:translateY(-50%);cursor:pointer}}
 @media(hover:hover){.bez-nomera:hover svg{transform:translateX(4px)}}
-/* шапка и нижняя панель тёмные на всех страницах, красный только у главного действия */
-.shapka{background:rgba(31,31,31,.94);color:#fff}.logo{color:#fff}footer .logo{color:var(--ink)}.burger i{background:#fff}
+/* шапка тёмная; нижняя панель тёмная только на первом экране, дальше светлая; красный ниже первого экрана вернули (Арсений 29.12: «внизу всё чёрное, нормально же было красным») */
+.shapka{background:rgba(31,31,31,.94);color:#fff}.logo{color:#fff}footer .logo{color:var(--kr)}.burger i{background:#fff}
 .shapka nav a:hover{color:#fff;opacity:.7}.shapka nav a[aria-current]{color:#fff}
 @media(max-width:999px){.shapka nav{background:#272727}.shapka nav a[aria-current]{background:#313131}}
 @media(min-width:1000px){.shapka nav a[aria-current]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}}
-.niz{background:rgba(24,24,24,.96)}.niz .temn{background:#3b3b3b}
-.baraban [aria-selected=true],.kak li:before,.ssylka,.stroka svg{color:var(--ink)}.kak a,.tekst-kn{color:var(--ink)}
-.ocenka{background:var(--noch)}
-#metki li:before{background:#7B848B}@media(max-width:699px){#metki b,.legenda li:before{background:#fff;color:var(--ink)}}
+.niz{transition:background-color .35s var(--e)}.niz .temn{transition:background-color .35s var(--e),transform .3s var(--e)}.niz.noch{background:rgba(24,24,24,.96)}.niz.noch .temn{background:#3b3b3b}
+#metki li:before{background:#7B848B}
 .chertezh text{font-size:15px;font-weight:500}
 /* каталог: крупнее и спокойнее */
 .plitka img{height:128px;margin:auto 0 0;width:100%}
@@ -238,7 +236,7 @@ html{overscroll-behavior-y:none}
 .plitka img{padding-top:12px}
 dl div:has(dd a) dt{padding-top:10px}
 .ishi:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
-.shapka :focus-visible,.pervyi :focus-visible,.vnutri :focus-visible,.beda :focus-visible,.ocenka :focus-visible,.niz :focus-visible{outline-color:#fff}.ishi input:focus-visible{outline:0}
+.shapka :focus-visible,.pervyi :focus-visible,.vnutri :focus-visible,.beda :focus-visible,.ocenka :focus-visible,.niz.noch :focus-visible{outline-color:#fff}.ishi input:focus-visible{outline:0}
 .barabany>div:has(.baraban:focus-visible){outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
 @media(max-width:999px){.chertezh.bled{display:none}}
 @media(max-width:389px){.plitka{padding:16px 12px}.plitka strong{font-size:16px;line-height:24px}}

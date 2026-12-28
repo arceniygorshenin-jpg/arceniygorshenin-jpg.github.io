@@ -48,3 +48,5 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('section:not(.podbor)>.zag,.ocenka,.hvalyat,.kak,.tekst,.beda').forEach(e=>e.classList.add('vsplyv'));$$('.vsplyv').forEach(e=>io.observe(e));
 (()=>{const s=$('#slovami');if(!s)return;s.innerHTML=s.textContent.trim().split(/ +/).map(w=>`<i>${w}</i>`).join(' ');const w=$$('i',s);if(TIHO){w.forEach(i=>i.classList.add('da'));return}
   const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();w.forEach((i,k)=>setTimeout(()=>i.classList.add('da'),k*90))}},{threshold:.8});o.observe(s)})();
+// нижняя панель на телефоне: тёмная на тёмном первом экране, дальше светлая
+(()=>{const n=$('.niz'),p=$('.podbor');if(!n||!p||!$('.pervyi'))return;n.classList.add('noch');new IntersectionObserver(e=>{const r=e[0];n.classList.toggle('noch',!r.isIntersecting&&r.boundingClientRect.top>0)},{rootMargin:'0px 0px -84px 0px'}).observe(p)})();

@@ -88,7 +88,7 @@ void main(){vec4 m=s(u);float a=y(s(u+vec2(-1,-1)*Z)),b=y(s(u+vec2(1,-1)*Z)),c=y
   vec2 r=vec2(-((a+b)-(c+d)),(a+c)-(b+d));float q=1./(min(abs(r.x),abs(r.y))+max((a+b+c+d)*.03125,.0078));r=clamp(r*q,-6.,6.)*Z;
   vec4 A=.5*(s(u+r*(1./3.-.5))+s(u+r*(2./3.-.5))),B=A*.5+.25*(s(u-r*.5)+s(u+r*.5));float g=y(B);o=g<lo||g>hi?A:B;}`;
 let telo=null,kart=null;
-const zagrK=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const zagrK=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;setTimeout(no,10000,Error('долго'));i.src=u});
 /* cv — холст, pole — тангенс половины угла по ширине, kam — [y,z] камеры */
 async function sozdat(cv,{pole,put='img/'}){
   const g=cv.getContext('webgl2',{antialias:false,depth:false,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'});if(!g)throw Error('нет WebGL2');
@@ -96,8 +96,8 @@ async function sozdat(cv,{pole,put='img/'}){
   // шейдер собирается в стороне, страница в это время не замирает
   async function sobrat(){bw=bh=0;const par=g.getExtension('KHR_parallel_shader_compile'),sh=(t,s)=>{const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);return h},pr=g.createProgram(),fs=sh(g.FRAGMENT_SHADER,FS);g.attachShader(pr,sh(g.VERTEX_SHADER,VS));g.attachShader(pr,fs);g.linkProgram(pr);
     const p2=g.createProgram();g.attachShader(p2,sh(g.VERTEX_SHADER,VS2));g.attachShader(p2,sh(g.FRAGMENT_SHADER,FS2));g.linkProgram(p2);
-    if(par)while(!g.isContextLost()&&!g.getProgramParameter(pr,par.COMPLETION_STATUS_KHR))await new Promise(r=>setTimeout(r,12));
-    if(g.isContextLost())return;if(!g.getProgramParameter(pr,g.LINK_STATUS))throw Error(g.getShaderInfoLog(fs)||g.getProgramInfoLog(pr));if(!g.getProgramParameter(p2,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p2));g.useProgram(pr);
+    if(par)while(!g.isContextLost()&&g.isProgram(pr)&&!g.getProgramParameter(pr,par.COMPLETION_STATUS_KHR))await new Promise(r=>setTimeout(r,12));
+    if(g.isContextLost()||!g.isProgram(pr))return;if(!g.getProgramParameter(pr,g.LINK_STATUS))throw Error(g.getShaderInfoLog(fs)||g.getProgramInfoLog(pr));if(!g.getProgramParameter(p2,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p2));g.useProgram(pr);
     const U={};for(const k of['M','V','C','S','On','Vn','Up','Om','Vm','Um','E','G','T','H','R','A','id'])U[k]=g.getUniformLocation(pr,k);
     const B={};for(const k in telo){const a=g.createVertexArray();g.bindVertexArray(a);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(telo[k].P),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,3,g.FLOAT,false,24,0);g.enableVertexAttribArray(1);g.vertexAttribPointer(1,3,g.FLOAT,false,24,12);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint32Array(telo[k].I),g.STATIC_DRAW);B[k]=[a,telo[k].I.length]}
     [sv,gr].forEach((im,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,i?g.CLAMP_TO_EDGE:g.REPEAT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)});
@@ -111,8 +111,8 @@ async function sozdat(cv,{pole,put='img/'}){
     g.activeTexture(g.TEXTURE2);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);
     g.bindFramebuffer(g.FRAMEBUFFER,z.f1);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.RENDERBUFFER,z.rc);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,z.rd);
     g.bindFramebuffer(g.FRAMEBUFFER,z.f2);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,g.getParameter(g.TEXTURE_BINDING_2D),0)}
-  await sobrat();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();zhiv=null});cv.addEventListener('webglcontextrestored',()=>sobrat().then(()=>{if(poslednee)ris(poslednee)},()=>{}));
-  let poslednee=null;const S=new Float32Array(NB*4);
+  let poslednee=null;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();zhiv=null});cv.addEventListener('webglcontextrestored',()=>sobrat().then(()=>{if(poslednee)ris(poslednee)},()=>{}));await sobrat();
+  const S=new Float32Array(NB*4);
   /* D: корень, детали, шарики (в мире), камера */
   function ris(D){poslednee=D;if(!zhiv)return;const{U,B}=zhiv,w=Math.max(2,Math.round(cv.width*ss)),h=Math.max(2,Math.round(cv.height*ss)),n=2,f=80,[cy,cz]=D.kam;bufer(w,h);g.bindFramebuffer(g.FRAMEBUFFER,zhiv.f1);g.useProgram(zhiv.pr);g.enable(g.DEPTH_TEST);g.viewport(0,0,w,h);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
     const PR=new Float32Array([1/pole,0,0,0,0,w/h/pole,0,0,0,0,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0]);g.uniformMatrix4fv(U.V,false,mul(PR,mat(0,-cy,-cz)));g.uniform3f(U.C,0,cy,cz);

@@ -4,16 +4,19 @@ $('#spros').innerHTML=[['Коленвал мотоцикла «Ява 638»','63
 
 /* ---------- живой 3D-подшипник (podshipnik3d.js): холст сам подбирает чёткость под видеокарту */
 /* холст — ровно в пиксель экрана; сам кадр рисуется крупнее (ss) и сглаживается. Не тянет — уменьшается только кадр */
-function holst(cv,vys,maks){let ss=1,s3=null,sum=0,n=0;const r=()=>{const d=Math.min(3,devicePixelRatio||1),w=Math.max(2,Math.round(Math.min(cv.clientWidth*d,maks)));if(cv.width!==w||cv.height!==Math.round(w*vys)){cv.width=w;cv.height=Math.round(w*vys)}},stav=v=>{ss=v;s3.ss=v};r();
+function holst(cv,vys,maks){let ss=1,s3=null,sum=0,n=0,D0=null;const r=()=>{const d=Math.min(3,devicePixelRatio||1),w=Math.max(2,Math.round(Math.min(cv.clientWidth*d,maks)));if(cv.width!==w||cv.height!==Math.round(w*vys)){cv.width=w;cv.height=Math.round(w*vys)}},stav=v=>{ss=v;s3.ss=v};r();
   return{r,
     // прогрев до начала движения: сразу подбирает размер кадра под видеокарту
-    podgotov(q,D){s3=q;stav(Math.max(1,Math.min(2,2/(devicePixelRatio||1),2160/cv.width)));q.progret(D);const niz=Math.min(ss,devicePixelRatio>1.5?.75:1),raz=()=>{let m=1e3;for(let i=0;i<3&&m>12;i++){const t=performance.now();q.progret(D);m=Math.min(m,performance.now()-t)}return m};while(raz()>13&&ss>niz)stav(Math.max(niz,ss*.8))},
-    kadr(dt){if(dt>.1)return;sum+=dt;if(++n<40)return;if(sum/n>.021&&ss>.6)stav(Math.max(.6,ss*.82));sum=n=0}}}
+    podgotov(q,D){s3=q;D0=D;stav(Math.max(1,Math.min(2,2/(devicePixelRatio||1),2160/cv.width)));q.progret(D);const niz=Math.min(ss,devicePixelRatio>1.5?.75:1),raz=()=>{let m=1e3;for(let i=0;i<3&&m>12;i++){const t=performance.now();q.progret(D);m=Math.min(m,performance.now()-t);if(m>40)break}return m};let m;while((m=raz())>13&&ss>niz)stav(Math.max(niz,ss*Math.min(.8,Math.sqrt(12/m))));if(m>250)throw Error('медленно')},
+    // редкие кадры бывают и от экономии заряда: уменьшаем, только если сама отрисовка не успевает
+    kadr(dt){if(dt>.1)return;sum+=dt;if(++n<40)return;const s=sum/n;sum=n=0;if(s>.021&&ss>.6){const t=performance.now();s3.progret(D0);if(performance.now()-t>s*600)stav(Math.max(.6,ss*.82))}}}}
 const zapasnoi=(box,cv,src)=>{cv.hidden=true;const i=new Image;i.className='zapas';i.alt='';i.src=src;box.prepend(i)};
+// телефон забрал видеопамять и не вернул: вместо пустоты картинка
+const strah=(box,cv,src)=>{let t=0;cv.addEventListener('webglcontextlost',()=>{clearTimeout(t);t=setTimeout(()=>{if(!cv.hidden)zapasnoi(box,cv,src)},3000)});cv.addEventListener('webglcontextrestored',()=>{clearTimeout(t);const z=$('.zapas',box);if(cv.hidden&&z){cv.hidden=false;z.remove()}})};
 
 // браузер впервые рисует блок подбора только на прокрутке и на этом запинается: показываем ему блок заранее, невидимо, на пару кадров
 const kadrik=()=>new Promise(r=>{let n=3;const f=()=>--n?requestAnimationFrame(f):r();requestAnimationFrame(f);setTimeout(r,500)});
-async function progrev(){const p=$('#podbor');if(TIHO||scrollY>4||!p)return kadrik();const st=p.style.cssText;p.style.cssText=st+`;transform:translateY(${-Math.round(p.getBoundingClientRect().top)}px);opacity:.004;pointer-events:none;z-index:3`;await kadrik();p.style.cssText=st;await kadrik()}
+async function progrev(){const p=$('#podbor');if(TIHO||scrollY>4||!p)return kadrik();const st=p.style.cssText;p.style.cssText=st+`;transform:translateY(${-Math.round(p.getBoundingClientRect().top)}px);opacity:.004;pointer-events:none;z-index:3`;const E=['click','submit','scroll'],snyat=()=>{p.style.cssText=st;E.forEach(e=>removeEventListener(e,snyat,true))};E.forEach(e=>addEventListener(e,snyat,true));await kadrik();snyat();await kadrik()}
 
 /* ---------- первый экран: собрался за полторы секунды и крутится; листаешь — разлетается ровно за пальцем */
 (()=>{const scena=$('#scena'),cv=$('#krug'),okno=$('#svyaz'),zazh=(a,b,c)=>Math.max(b,Math.min(c,a));let u=0,kr=0,rezh='start',raf=0,pr=0,s3=null,h=null,vr=0,kadrov=0;
@@ -24,7 +27,7 @@ async function progrev(){const p=$('#podbor');if(TIHO||scrollY>4||!p)return kadr
     ris();raf=vidno()?requestAnimationFrame(shag):0}
   const pusk=()=>{if(!raf&&vidno()&&!TIHO){pr=performance.now();raf=requestAnimationFrame(shag)}};
   window.__krug={get u(){return u},get kr(){return kr},get rezh(){return rezh},get gotov(){return!!s3},get kadrov(){return kadrov},get shir(){return cv.width+'×'+(s3?s3.ss.toFixed(2):'-')}};
-  (async()=>{h=holst(cv,1,1800);const q=await Podshipnik3D.sozdat(cv,{pole:.36});h.podgotov(q,Podshipnik3D.sborka(0,0));if(window.__razbor)await __razbor.zag().catch(()=>{});await progrev();s3=q;if(TIHO){u=1;rezh='zhiv'}ris();scena.classList.add('zhiv');pusk()})().catch(()=>zapasnoi(scena,cv,'img/podshipnik.webp'));
+  (async()=>{h=holst(cv,1,1800);strah(scena,cv,'img/podshipnik.webp');const q=await Podshipnik3D.sozdat(cv,{pole:.36});h.podgotov(q,Podshipnik3D.sborka(0,0));if(window.__razbor)await __razbor.zag().catch(()=>{});await progrev();s3=q;if(TIHO){u=1;rezh='zhiv'}ris();scena.classList.add('zhiv');pusk()})().catch(()=>cv.hidden||zapasnoi(scena,cv,'img/podshipnik.webp'));
   addEventListener('resize',()=>{if(s3){h.r();ris()}});if(TIHO)return;
   addEventListener('scroll',pusk,{passive:true});okno.addEventListener('close',pusk);document.addEventListener('visibilitychange',pusk);
   // нажал на подшипник: разобрался и собрался снова
@@ -88,10 +91,10 @@ async function progrev(){const p=$('#podbor');if(TIHO||scrollY>4||!p)return kadr
   $$('li',m).forEach((l,k)=>{const[a,b,s]=P[k];l.className=s;l.style.setProperty('--k',k);l.style.top=`calc(${b*100}% - 10px)`;if(s==='p')l.style.left=a*100+'%';else l.style.right=(1-a)*100+'%'});
   const ris=()=>s3.ris(Podshipnik3D.razbor(t,-kr)),pusk=()=>{if(!raf&&s3&&vid&&!TIHO){pr=performance.now();raf=requestAnimationFrame(shag)}};
   function shag(n){const dt=Math.min(.05,(n-pr)/1000||.016);h.kadr((n-pr)/1000);pr=n;kr=(kr+dt*.35)%Podshipnik3D.TAU;if(t!==cel){t=cel?Math.min(1,t+dt/1.3):Math.max(0,t-dt/1.1);if(t===1)m.classList.add('da')}ris();raf=vid&&!document.hidden?requestAnimationFrame(shag):0}
-  const igrat=n=>{cel=n?1:0;kn.textContent=n?'Собрать':'Разобрать';m.classList.remove('da');if(TIHO&&s3){t=cel;ris();m.classList.toggle('da',!!n)}pusk()};
+  const igrat=n=>{if(cv.hidden)return;cel=n?1:0;kn.textContent=n?'Собрать':'Разобрать';m.classList.remove('da');if(TIHO&&s3){t=cel;ris();m.classList.toggle('da',!!n)}pusk()};
   kn.onclick=()=>igrat(!cel);addEventListener('resize',()=>{if(s3){h.r();ris()}});document.addEventListener('visibilitychange',pusk);
   // готовится сразу при открытии сайта, до сборки на первом экране, чтобы не дёргать прокрутку
-  let zh=null;const zag=()=>zh||(zh=(async()=>{h=holst(cv,1.42,1400);const q=await Podshipnik3D.sozdat(cv,{pole:18/85});h.podgotov(q,Podshipnik3D.razbor(0,0));s3=q;if(TIHO){igrat(1);return}ris();pusk()})());
+  let zh=null;const zag=()=>zh||(zh=(async()=>{h=holst(cv,1.42,1400);strah(box,cv,'img/razobran.webp');const q=await Podshipnik3D.sozdat(cv,{pole:18/85});h.podgotov(q,Podshipnik3D.razbor(0,0));s3=q;if(TIHO){igrat(1);return}ris();pusk()})());
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();zag().catch(()=>{zapasnoi(box,cv,'img/razobran.webp');m.classList.add('da');kn.parentElement.hidden=true})}},{rootMargin:'900px'}).observe(box);
   new IntersectionObserver(e=>{vid=e[0].isIntersecting;pusk()}).observe(box);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(!TIHO)igrat(1)}},{threshold:.45}).observe(box);window.__razbor={igrat,zag,get t(){return t}}})();
 

@@ -176,7 +176,7 @@ img,video{display:block;max-width:100%}
 }
 
 /* ---------- РАБОТЫ ---------- */
-.works{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,26px)}
+.works{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,1.5vw,24px)}
 .work{display:flex;flex-direction:column;gap:16px;text-align:left}
 .work:nth-child(2n){margin-top:clamp(0px,4.4vw,64px)}
 .work-media{position:relative;display:block;aspect-ratio:9/14;border-radius:var(--r);overflow:hidden;background:var(--bg-2);

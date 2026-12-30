@@ -23,7 +23,7 @@ $$('.split, .reveal-up, .reveal-scale, .reveal-pop').forEach((el, i) => {
   io.observe(el);
 });
 // работы — лёгкая очередь
-$$('.work').forEach((w, i) => w.style.transitionDelay = (i % 3) * .1 + 's');
+$$('.work').forEach((w, i) => w.style.transitionDelay = (i % 4) * .1 + 's');
 
 // Прокрутка: полоска прогресса, семечко в логотипе, линия процесса
 const prog = $('.progress'), wseed = $('.wm-seed'), sline = $('.steps-line span'), steps = $$('.step');
@@ -190,7 +190,7 @@ if (mouse) addEventListener('pointermove', e => { cur.style.left = e.clientX + '
 
 // Окно с видео
 const modal = $('.modal'), mv = $('.modal video');
-const COVER = { showreel: 1, 'evgeniya-sergey': 1, 'anna-pto': 1, vypusknoy: 1, simfoniya: 1, 'dima-buulash': 1, 'ufa1574-otryvki': 'ufa1574-poster' };
+const COVER = { showreel: 1, 'evgeniya-sergey': 1, 'anna-pto': 1, vypusknoy: 1, 'mnogo-obshchego': 1, 'arina-alexx': 1, 'anna-kurs': 1, simfoniya: 1, 'dima-buulash': 1, 'ufa1574-otryvki': 'ufa1574-poster' };
 function openVideo(src, title) {
   $('.modal-title').textContent = title || '';
   const n = src.split('/').pop().replace('.mp4', ''), c = COVER[n];

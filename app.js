@@ -128,9 +128,12 @@ if (fly) {
   addEventListener('resize', size); size(); fly.classList.add('on'); go();
   loaded(() => {
     if (calm || saver) return;
-    film = document.createElement('video'); film.muted = film.loop = film.playsInline = true; film.setAttribute('playsinline', ''); film.src = lite ? 'media/m/fly.mp4' : 'media/fly/all.mp4';
+    film = document.createElement('video'); film.muted = film.loop = film.playsInline = true; film.setAttribute('playsinline', ''); film.src = lite ? 'media/m/fly.mp4?v=33' : 'media/fly/all.mp4?v=33';
     film.addEventListener('playing', feed);
     fly.prepend(film); if (seen) film.play().catch(() => {});
+    // видео ленты замерло (вкладка была в фоне, сеть моргнула) — запускаем снова
+    let was = -1; const wake = () => { if (!seen || document.hidden) return; if (film.error) { was = -1; film.load(); } if (film.paused || film.currentTime === was) film.play().then(feed).catch(() => {}); was = film.currentTime; };
+    setInterval(wake, 1500); document.addEventListener('visibilitychange', () => { was = -1; wake(); });
     // телефон в режиме экономии не даёт видео стартовать самому: пробуем ещё раз на первом касании
     addEventListener('touchend', () => { if (seen) { film.play().catch(() => {}); if (hvid.paused) hvid.play().catch(() => {}); } }, { once: true, passive: true });
   });

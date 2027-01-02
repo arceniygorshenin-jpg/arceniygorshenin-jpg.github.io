@@ -70,3 +70,4 @@ footer{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 .zapros ::selection{background:#DE4320;color:#fff}
+.nik{color:var(--krt);text-underline-offset:4px}
